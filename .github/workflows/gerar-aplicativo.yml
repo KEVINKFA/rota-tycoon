@@ -1,0 +1,59 @@
+name: Gerar aplicativo
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gerar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir o projeto
+        run: |
+          test -f rota-tycoon-projeto.zip || { echo "::error::Envie o arquivo rota-tycoon-projeto.zip para este repositório"; exit 1; }
+          unzip -q rota-tycoon-projeto.zip -d projeto
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Preparar a chave
+        id: chave
+        env:
+          ROTA_CHAVE: ${{ secrets.ROTA_CHAVE }}
+        run: |
+          if [ -z "$ROTA_CHAVE" ]; then
+            echo "tem=nao" >> "$GITHUB_OUTPUT"
+            echo "::warning::Sem a chave ROTA_CHAVE: sai só a versão de teste"
+          else
+            SENHA="${ROTA_CHAVE%%|*}"
+            echo "::add-mask::$SENHA"
+            printf '%s' "${ROTA_CHAVE#*|}" | tr -d ' \r\n' | base64 -d > projeto/chave.jks
+            echo "ROTA_SENHA=$SENHA" >> "$GITHUB_ENV"
+            echo "tem=sim" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Gerar a versão de teste
+        if: steps.chave.outputs.tem == 'nao'
+        working-directory: projeto
+        run: gradle --no-daemon assembleDebug
+      - name: Gerar a versão da loja
+        if: steps.chave.outputs.tem == 'sim'
+        working-directory: projeto
+        run: gradle --no-daemon bundleRelease assembleRelease
+      - name: Guardar para instalar no celular
+        uses: actions/upload-artifact@v4
+        with:
+          name: instalar-no-celular
+          path: projeto/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+      - name: Guardar para a Play Store
+        if: steps.chave.outputs.tem == 'sim'
+        uses: actions/upload-artifact@v4
+        with:
+          name: enviar-para-play-store
+          path: projeto/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error

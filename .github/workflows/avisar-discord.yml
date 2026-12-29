@@ -1,0 +1,28 @@
+# Manda as novidades para a sala de anúncios do Discord.
+# Roda quando o arquivo novidades.txt muda, ou quando alguém aperta "Run workflow".
+name: Avisar no Discord
+on:
+  push:
+    branches: [main]
+    paths: ['novidades.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mandar a mensagem
+        env:
+          DISCORD_ANUNCIOS: ${{ secrets.DISCORD_ANUNCIOS }}
+        run: |
+          if [ -z "$DISCORD_ANUNCIOS" ]; then
+            echo "::warning::Falta o segredo DISCORD_ANUNCIOS. Nada foi enviado."
+            exit 0
+          fi
+          # allowed_mentions vazio: a mensagem nunca marca ninguém
+          jq -n --rawfile t novidades.txt '{username:"Rota Tycoon",content:($t|.[0:1900]),allowed_mentions:{parse:[]}}' > /tmp/msg.json
+          curl -sS --fail-with-body -o /tmp/resposta.txt -H 'Content-Type: application/json' --data @/tmp/msg.json "$DISCORD_ANUNCIOS" || { echo "::error::O Discord não aceitou a mensagem. Confira o segredo DISCORD_ANUNCIOS."; exit 1; }
+          echo "Mensagem enviada"

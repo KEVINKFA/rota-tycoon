@@ -1,11 +1,21 @@
-**Novidade no Rota Tycoon!** 🚚
+**Atualização de 29 de dezembro** 🚚
 
-**Arqueie seu caminhão:** cinco alturas prontas na garagem, do rebaixado ao arqueado alto.
-**Três caminhões novos:** Mandacaru 290, Jabuti 330 e Queixada 420, de três e quatro eixos.
-**Preparação pronta:** motor, suspensão e carga de uma vez só na oficina.
-**Estrada limpa:** os avisos agora ficam no alto da tela.
-**Freio de ajuda:** o caminhão freia sozinho antes de bater. Dá para desligar na pausa.
-**Música:** toca desde a tela de entrada.
+**Caminhões**
+• Arqueie ou rebaixe: 5 alturas prontas na garagem
+• Três modelos novos: Mandacaru 290, Jabuti 330 e Queixada 420
+• Preparação pronta na oficina: motor, suspensão e carga de uma vez
+
+**Na estrada**
+• Os avisos agora ficam no alto da tela e não cobrem mais a pista
+• Freio de ajuda: o caminhão freia sozinho antes de bater. Dá para desligar na pausa
+
+**Na empresa**
+• No computador, um bairro inteiro em volta da sede, com casas, praça, gente e carros. À noite as janelas acendem
+• Botão de configurações no alto da tela
+
+**Som e idioma**
+• Música desde a tela de entrada
+• O jogo agora também está em inglês e espanhol
 
 Jogue no navegador: https://claude.ai/artifact/2jfL5DUQPrrVYtRDyLc2AP
 

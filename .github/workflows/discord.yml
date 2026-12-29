@@ -1,0 +1,22 @@
+# Monta as salas do Discord e posta as novidades na sala de atualizações.
+name: Discord
+on:
+  push:
+    branches: [main]
+    paths: ['novidades.txt', 'discord/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: discord
+jobs:
+  discord:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node discord/montar.mjs
+        env:
+          DISCORD_BOT: ${{ secrets.DISCORD_BOT }}

@@ -1,0 +1,24 @@
+{
+  "salaDeNovidades": "atualizações",
+  "categorias": [
+    { "nome": "📌 INFORMAÇÕES", "salas": [
+      { "nome": "boas-vindas", "soLeitura": true, "assunto": "Comece por aqui", "texto": "**Bem-vindo ao Rota Tycoon!** 🚚\n\nUm jogo brasileiro de caminhão: você dirige, faz entregas e cresce a sua própria transportadora.\n\n**Jogue agora no navegador, sem instalar:**\nhttps://claude.ai/artifact/2jfL5DUQPrrVYtRDyLc2AP\n\n**Por onde começar**\n• Leia as **regras**\n• Veja o que mudou em **atualizações**\n• Conte o que achou em **conversa**\n• Achou um problema? Escreva em **erros**\n• Teve uma ideia? Escreva em **ideias**" },
+      { "nome": "regras", "soLeitura": true, "assunto": "Leia antes de participar", "texto": "**Regras do servidor**\n\n**1.** Trate todo mundo com respeito. Nada de xingamento, preconceito ou ameaça.\n**2.** Nunca escreva aqui senha, telefone, endereço, e-mail ou documento, seu ou de outra pessoa.\n**3.** Nada de conteúdo adulto, violento ou ilegal. Tem gente jovem aqui.\n**4.** Não faça propaganda nem mande links suspeitos.\n**5.** Use a sala certa para cada assunto.\n**6.** O Discord é para maiores de 13 anos.\n\nA equipe nunca pede sua senha nem dinheiro por mensagem. Se alguém pedir, avise aqui.\nQuem não seguir as regras pode ser removido." },
+      { "nome": "atualizações", "soLeitura": true, "assunto": "Tudo o que muda no jogo aparece aqui" }
+    ] },
+    { "nome": "🚚 O JOGO", "salas": [
+      { "nome": "conversa", "assunto": "Papo livre sobre o jogo e caminhões" },
+      { "nome": "dúvidas", "assunto": "Não sabe como fazer algo? Pergunte" },
+      { "nome": "ideias", "assunto": "O que você colocaria no jogo?" },
+      { "nome": "erros", "assunto": "Diga o que aconteceu, em qual tela e qual é o seu celular. Se der, mande um print" }
+    ] },
+    { "nome": "📸 GARAGEM", "salas": [
+      { "nome": "meu-caminhão", "assunto": "Mostre seu caminhão arqueado, rebaixado ou original" },
+      { "nome": "prints-e-vídeos", "assunto": "Seus melhores momentos na estrada" }
+    ] },
+    { "nome": "🧪 TESTADORES", "salas": [
+      { "nome": "quero-testar", "assunto": "Quer testar o jogo antes do lançamento? Avise aqui. Não escreva seu e-mail na sala" }
+    ] },
+    { "nome": "🔊 VOZ", "salas": [ { "nome": "Rádio PX", "voz": true } ] }
+  ]
+}

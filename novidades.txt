@@ -7,6 +7,7 @@
 
 **Na estrada**
 • Os avisos agora ficam no alto da tela e não cobrem mais a pista
+• A ré no Depósito funciona de novo
 • Freio de ajuda: o caminhão freia sozinho antes de bater. Dá para desligar na pausa
 
 **Na empresa**

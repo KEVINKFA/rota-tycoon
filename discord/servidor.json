@@ -1,24 +1,123 @@
 {
-  "salaDeNovidades": "atualizações",
-  "categorias": [
-    { "nome": "📌 INFORMAÇÕES", "salas": [
-      { "nome": "boas-vindas", "soLeitura": true, "assunto": "Comece por aqui", "texto": "**Bem-vindo ao Rota Tycoon!** 🚚\n\nUm jogo brasileiro de caminhão: você dirige, faz entregas e cresce a sua própria transportadora.\n\n**Jogue agora no navegador, sem instalar:**\nhttps://claude.ai/artifact/2jfL5DUQPrrVYtRDyLc2AP\n\n**Por onde começar**\n• Leia as **regras**\n• Veja o que mudou em **atualizações**\n• Conte o que achou em **conversa**\n• Achou um problema? Escreva em **erros**\n• Teve uma ideia? Escreva em **ideias**" },
-      { "nome": "regras", "soLeitura": true, "assunto": "Leia antes de participar", "texto": "**Regras do servidor**\n\n**1.** Trate todo mundo com respeito. Nada de xingamento, preconceito ou ameaça.\n**2.** Nunca escreva aqui senha, telefone, endereço, e-mail ou documento, seu ou de outra pessoa.\n**3.** Nada de conteúdo adulto, violento ou ilegal. Tem gente jovem aqui.\n**4.** Não faça propaganda nem mande links suspeitos.\n**5.** Use a sala certa para cada assunto.\n**6.** O Discord é para maiores de 13 anos.\n\nA equipe nunca pede sua senha nem dinheiro por mensagem. Se alguém pedir, avise aqui.\nQuem não seguir as regras pode ser removido." },
-      { "nome": "atualizações", "soLeitura": true, "assunto": "Tudo o que muda no jogo aparece aqui" }
-    ] },
-    { "nome": "🚚 O JOGO", "salas": [
-      { "nome": "conversa", "assunto": "Papo livre sobre o jogo e caminhões" },
-      { "nome": "dúvidas", "assunto": "Não sabe como fazer algo? Pergunte" },
-      { "nome": "ideias", "assunto": "O que você colocaria no jogo?" },
-      { "nome": "erros", "assunto": "Diga o que aconteceu, em qual tela e qual é o seu celular. Se der, mande um print" }
-    ] },
-    { "nome": "📸 GARAGEM", "salas": [
-      { "nome": "meu-caminhão", "assunto": "Mostre seu caminhão arqueado, rebaixado ou original" },
-      { "nome": "prints-e-vídeos", "assunto": "Seus melhores momentos na estrada" }
-    ] },
-    { "nome": "🧪 TESTADORES", "salas": [
-      { "nome": "quero-testar", "assunto": "Quer testar o jogo antes do lançamento? Avise aqui. Não escreva seu e-mail na sala" }
-    ] },
-    { "nome": "🔊 VOZ", "salas": [ { "nome": "Rádio PX", "voz": true } ] }
-  ]
+ "salaDeNovidades": "atualizações",
+ "categorias": [
+  {
+   "nome": "📌 INFORMAÇÕES",
+   "salas": [
+    {
+     "nome": "boas-vindas",
+     "soLeitura": true,
+     "assunto": "Comece por aqui",
+     "texto": "**Bem-vindo ao Rota Tycoon!** 🚚\n\nUm jogo brasileiro de caminhão: você dirige, faz entregas e cresce a sua própria transportadora.\n\n**Jogue agora no navegador, sem instalar:**\nhttps://claude.ai/artifact/2jfL5DUQPrrVYtRDyLc2AP\n\n**Por onde começar**\n• Leia as **regras**\n• Veja o que mudou em **atualizações**\n• Conte o que achou em **conversa**\n• Achou um problema? Escreva em **erros**\n• Teve uma ideia? Escreva em **ideias**"
+    },
+    {
+     "nome": "regras",
+     "soLeitura": true,
+     "assunto": "Leia antes de participar",
+     "texto": "**Regras do servidor**\n\n**1.** Trate todo mundo com respeito. Nada de xingamento, preconceito ou ameaça.\n**2.** Nunca escreva aqui senha, telefone, endereço, e-mail ou documento, seu ou de outra pessoa.\n**3.** Nada de conteúdo adulto, violento ou ilegal. Tem gente jovem aqui.\n**4.** Não faça propaganda nem mande links suspeitos.\n**5.** Use a sala certa para cada assunto.\n**6.** O Discord é para maiores de 13 anos.\n\nA equipe nunca pede sua senha nem dinheiro por mensagem. Se alguém pedir, avise aqui.\nQuem não seguir as regras pode ser removido."
+    },
+    {
+     "nome": "atualizações",
+     "soLeitura": true,
+     "assunto": "Tudo o que muda no jogo aparece aqui"
+    },
+    {
+     "nome": "perguntas-frequentes",
+     "soLeitura": true,
+     "assunto": "As respostas mais pedidas",
+     "texto": "**Perguntas frequentes**\n\n**O jogo é de graça?**\nSim. É só abrir o link e jogar.\n\n**Já está na Play Store?**\nAinda não. Está a caminho. O aviso sai em **atualizações**.\n\n**Preciso de um celular forte?**\nNão. Se esquentar ou travar, abra a engrenagem e escolha um gráfico mais leve.\n\n**Onde fica salva a minha empresa?**\nNo próprio aparelho. Para levar a outro aparelho, abra a engrenagem, faça o código e cole no jogo novo em **Já tenho uma empresa**. O código guarda o seu progresso, então não mostre para ninguém.\n\n**O caminhão freia sozinho. Por quê?**\nÉ a ajuda para dirigir. Dá para desligar nas configurações.\n\n**Tem em outro idioma?**\nSim: português, inglês e espanhol.\n\n**Diamante custa dinheiro de verdade?**\nNão. Você ganha jogando."
+    },
+    {
+     "nome": "dicas",
+     "soLeitura": true,
+     "assunto": "Para começar bem",
+     "texto": "**5 dicas para começar bem**\n\n**1.** Faça as primeiras entregas dirigindo você mesmo. Paga bem e ensina o jogo.\n**2.** Olhe o prazo antes de aceitar a carga. Rota longa com prazo curto dá prejuízo.\n**3.** Pare no posto antes de o tanque chegar ao fim.\n**4.** Contrate o primeiro motorista assim que tiver um segundo caminhão. A empresa rende enquanto você dirige.\n**5.** Cuide dos freios e dos pneus na oficina. Sai mais barato que um conserto na estrada.\n\nTem uma dica boa? Conte em **conversa**."
+    }
+   ]
+  },
+  {
+   "nome": "🚚 O JOGO",
+   "salas": [
+    {
+     "nome": "apresente-se",
+     "assunto": "Diga seu apelido e qual caminhão é o seu preferido. Nada de dados pessoais"
+    },
+    {
+     "nome": "conversa",
+     "assunto": "Papo livre sobre o jogo e caminhões"
+    },
+    {
+     "nome": "dúvidas",
+     "assunto": "Não sabe como fazer algo? Pergunte"
+    },
+    {
+     "nome": "ideias",
+     "assunto": "O que você colocaria no jogo?"
+    },
+    {
+     "nome": "erros",
+     "assunto": "Diga o que aconteceu, em qual tela e qual é o seu celular. Se der, mande um print"
+    }
+   ]
+  },
+  {
+   "nome": "📸 GARAGEM",
+   "salas": [
+    {
+     "nome": "meu-caminhão",
+     "assunto": "Mostre seu caminhão arqueado, rebaixado ou original"
+    },
+    {
+     "nome": "prints-e-vídeos",
+     "assunto": "Seus melhores momentos na estrada"
+    },
+    {
+     "nome": "desafio-da-semana",
+     "assunto": "Um desafio por semana. Mande o print da sua empresa"
+    }
+   ]
+  },
+  {
+   "nome": "🧪 TESTADORES",
+   "salas": [
+    {
+     "nome": "quero-testar",
+     "assunto": "Quer testar o jogo antes do lançamento? Avise aqui. Não escreva seu e-mail na sala"
+    },
+    {
+     "nome": "relatos-do-teste",
+     "assunto": "O que você testou, o que gostou e onde travou"
+    }
+   ]
+  },
+  {
+   "nome": "🔊 VOZ",
+   "salas": [
+    {
+     "nome": "Rádio PX",
+     "voz": true
+    }
+   ]
+  }
+ ],
+ "cargos": [
+  {
+   "nome": "Equipe",
+   "cor": 15231771,
+   "separado": true
+  },
+  {
+   "nome": "Testador",
+   "cor": 2067276,
+   "separado": true
+  },
+  {
+   "nome": "Criador de vídeo",
+   "cor": 15967488
+  },
+  {
+   "nome": "Caminhoneiro",
+   "cor": 1927633
+  }
+ ]
 }

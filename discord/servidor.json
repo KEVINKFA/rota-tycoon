@@ -8,13 +8,20 @@
      "nome": "boas-vindas",
      "soLeitura": true,
      "assunto": "Comece por aqui",
-     "texto": "**Bem-vindo ao Rota Tycoon!** 🚚\n\nUm jogo brasileiro de caminhão: você dirige, faz entregas e cresce a sua própria transportadora.\n\n**Jogue agora no navegador, sem instalar:**\nhttps://claude.ai/artifact/2jfL5DUQPrrVYtRDyLc2AP\n\n**Por onde começar**\n• Leia as **regras**\n• Veja o que mudou em **atualizações**\n• Conte o que achou em **conversa**\n• Achou um problema? Escreva em **erros**\n• Teve uma ideia? Escreva em **ideias**"
+     "texto": "**Bem-vindo ao Rota Tycoon!** 🚚\n\nUm jogo brasileiro de caminhão: você dirige, faz entregas e cresce a sua própria transportadora.\n\n**Jogue agora no navegador, sem instalar:**\nhttps://is.gd/rotatycoon\n\n**Por onde começar**\n• Leia as **regras**\n• Veja o que mudou em **atualizações**\n• Conte o que achou em **conversa**\n• Achou um problema? Escreva em **erros**\n• Teve uma ideia? Escreva em **ideias**"
     },
     {
      "nome": "regras",
      "soLeitura": true,
      "assunto": "Leia antes de participar",
      "texto": "**Regras do servidor**\n\n**1.** Trate todo mundo com respeito. Nada de xingamento, preconceito ou ameaça.\n**2.** Nunca escreva aqui senha, telefone, endereço, e-mail ou documento, seu ou de outra pessoa.\n**3.** Nada de conteúdo adulto, violento ou ilegal. Tem gente jovem aqui.\n**4.** Não faça propaganda nem mande links suspeitos.\n**5.** Use a sala certa para cada assunto.\n**6.** O Discord é para maiores de 13 anos.\n\nA equipe nunca pede sua senha nem dinheiro por mensagem. Se alguém pedir, avise aqui.\nQuem não seguir as regras pode ser removido."
+    },
+    {
+     "nome": "cargos",
+     "soLeitura": true,
+     "cargos": true,
+     "assunto": "Toque em um emoji para ganhar o cargo",
+     "texto": "**Escolha os seus cargos** 🎖️\n\nToque no emoji aqui embaixo e o robô te dá o cargo em cerca de 1 hora, das 8h às 23h. Pode escolher mais de um.\n\n🧪 **Testador**: quero testar as novidades\n🎬 **Criador de vídeo**: faço vídeos ou lives\n🚚 **Caminhoneiro**: jogo na estrada\n💼 **Empresário**: gosto de cuidar da empresa\n🔥 **Time Arqueado**: bico baixo, traseira lá em cima\n🧊 **Time Rebaixado**: quanto mais baixo, melhor\n🔧 **Time Original**: do jeito que saiu da fábrica\n\nQuer tirar um cargo? Tire o seu emoji e avise a Equipe."
     },
     {
      "nome": "atualizações",
@@ -109,15 +116,58 @@
   {
    "nome": "Testador",
    "cor": 2067276,
-   "separado": true
+   "separado": true,
+   "emoji": "🧪",
+   "txt": "quero testar as novidades"
   },
   {
    "nome": "Criador de vídeo",
-   "cor": 15967488
+   "cor": 15967488,
+   "separado": true,
+   "emoji": "🎬",
+   "txt": "faço vídeos ou lives"
   },
   {
    "nome": "Caminhoneiro",
-   "cor": 1927633
+   "cor": 1927633,
+   "emoji": "🚚",
+   "txt": "jogo na estrada"
+  },
+  {
+   "nome": "Empresário",
+   "cor": 10181046,
+   "emoji": "💼",
+   "txt": "gosto de cuidar da empresa"
+  },
+  {
+   "nome": "Time Arqueado",
+   "cor": 15158332,
+   "emoji": "🔥",
+   "txt": "bico baixo, traseira lá em cima"
+  },
+  {
+   "nome": "Time Rebaixado",
+   "cor": 3447003,
+   "emoji": "🧊",
+   "txt": "quanto mais baixo, melhor"
+  },
+  {
+   "nome": "Time Original",
+   "cor": 9807270,
+   "emoji": "🔧",
+   "txt": "do jeito que saiu da fábrica"
   }
- ]
+ ],
+ "diario": {
+  "apresente-se": 9,
+  "conversa": 9,
+  "dúvidas": 10,
+  "meu-caminhão": 12,
+  "ideias": 13,
+  "prints-e-vídeos": 15,
+  "erros": 16,
+  "quero-testar": 17,
+  "relatos-do-teste": 18,
+  "desafio-da-semana": 19
+ }
 }

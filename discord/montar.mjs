@@ -1,12 +1,21 @@
-// Monta as salas do Discord e posta as novidades. Pode rodar quantas vezes quiser: só cria o que falta e nunca apaga nada.
+// Monta as salas do Discord, posta as novidades, conversa todo dia nas salas e entrega os cargos.
+// Pode rodar quantas vezes quiser: só cria o que falta e nunca apaga nada.
+// Com MODO=rotina faz só a conversa do dia e os cargos.
 import fs from 'node:fs';
 const API = process.env.DISCORD_API || 'https://discord.com/api/v10', BOT = process.env.DISCORD_BOT;
 const P = { ver: 1n << 10n, falar: 1n << 11n, canais: 1n << 4n, cargos: 1n << 28n, servidor: 1n << 5n, reagir: 1n << 6n, link: 1n << 14n, anexo: 1n << 15n, historico: 1n << 16n, topico: 1n << 35n, topicoP: 1n << 36n, falarTopico: 1n << 38n };
 const soma = (...l) => l.reduce((a, b) => a | b, 0n).toString();
 const dorme = ms => new Promise(r => setTimeout(r, ms));
-async function api(metodo, rota, corpo, vez = 0) {
-  const r = await fetch(API + rota, { method: metodo, headers: { Authorization: `Bot ${BOT}`, 'Content-Type': 'application/json' }, body: corpo && JSON.stringify(corpo) });
-  if (r.status === 429 && vez < 6) { const j = await r.json().catch(() => ({})); await dorme((j.retry_after || 2) * 1000 + 250); return api(metodo, rota, corpo, vez + 1); }
+async function api(metodo, rota, corpo, vez = 0, fotos = []) {
+  const headers = { Authorization: `Bot ${BOT}` };
+  let body = corpo && JSON.stringify(corpo);
+  if (fotos.length) {
+    body = new FormData();
+    body.append('payload_json', JSON.stringify({ ...corpo, attachments: fotos.map((f, i) => ({ id: i, filename: `rota-tycoon-${i + 1}.jpg` })) }));
+    fotos.forEach((f, i) => body.append(`files[${i}]`, new Blob([fs.readFileSync(f)], { type: 'image/jpeg' }), `rota-tycoon-${i + 1}.jpg`));
+  } else headers['Content-Type'] = 'application/json';
+  const r = await fetch(API + rota, { method: metodo, headers, body });
+  if (r.status === 429 && vez < 6) { const j = await r.json().catch(() => ({})); await dorme((j.retry_after || 2) * 1000 + 250); return api(metodo, rota, corpo, vez + 1, fotos); }
   if (!r.ok) throw new Error(`Discord respondeu ${r.status} em ${metodo} ${rota}: ${(await r.text()).slice(0, 300)}`);
   return r.status === 204 ? null : r.json();
 }
@@ -39,7 +48,57 @@ await tenta('Cargos', async () => {
 let canais = await api('GET', `/guilds/${casa}/channels`);
 const acha = (nome, tipo) => canais.find(c => c.type === tipo && limpo(c.name) === limpo(nome));
 const minhas = async id => (await api('GET', `/channels/${id}/messages?limit=50`)).filter(m => m.author.id === eu.id);
-const manda = (id, content) => api('POST', `/channels/${id}/messages`, { content, allowed_mentions: { parse: [] } });
+const manda = (id, content, fotos = [], todos = false) => api('POST', `/channels/${id}/messages`, { content, allowed_mentions: { parse: todos ? ['everyone'] : [] } }, 0, fotos);
+// o texto fixo da sala e a primeira mensagem do robo, a mais antiga
+const fixa = async id => (await api('GET', `/channels/${id}/messages?limit=50&after=0`)).filter(m => m.author.id === eu.id).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1))[0];
+const pasta = n => new URL(`./${n}/`, import.meta.url), fotosDe = n => fs.existsSync(pasta(n)) ? fs.readdirSync(pasta(n)).filter(f => f.endsWith('.jpg')).sort().map(f => new URL(f, pasta(n))) : [];
+
+// --- cargos: quem toca no emoji ganha o cargo ---
+async function entregaCargos() {
+  const c = acha('cargos', 0), msg = c && await fixa(c.id);
+  if (!msg) return;
+  const papeis = await api('GET', `/guilds/${casa}/roles`), novo = !(msg.reactions || []).length;
+  let dados = 0;
+  for (const q of plano.cargos.filter(q => q.emoji)) {
+    const papel = papeis.find(p => limpo(p.name) === limpo(q.nome)), e = encodeURIComponent(q.emoji);
+    if (!papel) continue;
+    if (novo || !msg.reactions.some(r => r.emoji.name === q.emoji)) { await api('PUT', `/channels/${c.id}/messages/${msg.id}/reactions/${e}/@me`); await dorme(350); }
+    for (let depois = '0'; ;) {
+      const gente = await api('GET', `/channels/${c.id}/messages/${msg.id}/reactions/${e}?limit=100&after=${depois}`);
+      for (const g of gente) if (!g.bot) {
+        const m = await api('GET', `/guilds/${casa}/members/${g.id}`).catch(() => null); // saiu do servidor
+        if (m && !m.roles.includes(papel.id)) { await api('PUT', `/guilds/${casa}/members/${g.id}/roles/${papel.id}`); dados++; }
+      }
+      if (gente.length < 100) break;
+      depois = gente.at(-1).id;
+    }
+  }
+  console.log(`Cargos entregues agora: ${dados}`);
+}
+
+// --- conversa do dia: uma mensagem por sala, cada uma no seu horario ---
+async function conversaDoDia() {
+  const falas = JSON.parse(fs.readFileSync(new URL('./diario.json', import.meta.url)));
+  const local = t => new Date(t - 3 * 36e5), agora = local(Date.now()), dia = Math.floor(agora / 864e5), semana = (agora.getUTCDay() + 6) % 7, album = fotosDe('img');
+  let postadas = 0;
+  for (const [sala, hora] of Object.entries(plano.diario)) await tenta(`Conversa em ${sala}`, async () => {
+    const c = acha(sala, 0);
+    if (!c || agora.getUTCHours() < hora) return;
+    const meus = await minhas(c.id);
+    if (meus.some(m => Math.floor(local(Date.parse(m.timestamp)) / 864e5) === dia)) return;
+    let l = falas[sala], n = dia, f;
+    if (sala === 'desafio-da-semana') {
+      const jaTem = meus.some(m => m.content.includes('Desafio da semana:') && dia - Math.floor(local(Date.parse(m.timestamp)) / 864e5) <= semana);
+      if (jaTem && semana) { l = falas['desafio-lembrete']; n = semana - 1; } else n = Math.floor((dia + 3) / 7);
+    }
+    f = l[n % l.length];
+    const foto = sala === 'prints-e-vídeos' ? [album[dia % album.length]] : f.img ? album.filter(a => a.pathname.endsWith(`/${f.img}.jpg`)) : [];
+    await manda(c.id, f.t || f, foto);
+    postadas++;
+  });
+  console.log(`Mensagens do dia postadas agora: ${postadas}`);
+}
+if (process.env.MODO === 'rotina') { await tenta('Entrega de cargos', entregaCargos); await conversaDoDia(); process.exit(0); }
 let feitos = 0;
 for (const cat of plano.categorias) {
   let pai = acha(cat.nome, 4);
@@ -54,7 +113,7 @@ for (const cat of plano.categorias) {
       canais.push(c); feitos++;
     }
     if (s.texto) {
-      const [ja] = await minhas(c.id);
+      const ja = await fixa(c.id);
       if (!ja) await manda(c.id, s.texto);
       else if (ja.content !== s.texto) await api('PATCH', `/channels/${c.id}/messages/${ja.id}`, { content: s.texto, allowed_mentions: { parse: [] } });
     }
@@ -63,5 +122,17 @@ for (const cat of plano.categorias) {
 console.log(`Salas e categorias criadas agora: ${feitos}`);
 const nov = fs.readFileSync(new URL('../novidades.txt', import.meta.url), 'utf8').trim(), sala = acha(plano.salaDeNovidades, 0);
 if (nov.length > 2000) erro('novidades.txt passou de 2000 letras, o limite do Discord.');
-if ((await minhas(sala.id)).some(m => m.content.trim() === nov)) console.log('Esta novidade já estava na sala.');
-else { await manda(sala.id, nov); console.log('Novidade postada.'); }
+const LINK = 'https://is.gd/rotatycoon', antigas = await minhas(sala.id);
+for (const a of antigas) { const t = a.content.replace(/https:\/\/claude\.ai\/artifact\/\w+/g, LINK); if (t !== a.content) { await api('PATCH', `/channels/${sala.id}/messages/${a.id}`, { content: t }); console.log('Link trocado em uma novidade antiga.'); } }
+// toda novidade chama todo mundo e leva os prints da pasta discord/novidades
+const chamada = `@everyone\n\n${nov}`;
+if (chamada.length > 2000) erro('novidades.txt passou do limite do Discord com a chamada.');
+if (antigas.some(m => [nov, chamada].includes(m.content.trim()))) console.log('Esta novidade já estava na sala.');
+else {
+  const prints = fotosDe('novidades').slice(0, 10);
+  if (!prints.length) erro('Falta o print da novidade em discord/novidades.');
+  const r = await manda(sala.id, chamada, prints, true);
+  console.log(`Novidade postada com ${prints.length} imagens. Chamou todos: ${r.mention_everyone}`);
+}
+await tenta('Entrega de cargos', entregaCargos);
+await conversaDoDia();

@@ -1,9 +1,11 @@
-# Monta as salas do Discord e posta as novidades na sala de atualizações.
+# Monta as salas do Discord, posta as novidades e, de hora em hora das 8h às 23h, conversa nas salas e entrega cargos.
 name: Discord
 on:
   push:
     branches: [main]
     paths: ['novidades.txt', 'discord/**']
+  schedule:
+    - cron: '17 0-2,11-23 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,4 +21,5 @@ jobs:
           node-version: '22'
       - run: node discord/montar.mjs
         env:
+          MODO: ${{ github.event_name == 'schedule' && 'rotina' || 'tudo' }}
           DISCORD_BOT: ${{ secrets.DISCORD_BOT }}

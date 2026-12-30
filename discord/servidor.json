@@ -12,12 +12,6 @@
      "texto": "**Bem-vindo ao Rota Tycoon!** 🚚\n\nUm jogo brasileiro de caminhão: você dirige, faz entregas e cresce a sua própria transportadora.\n\n**Jogue agora pelo link, sem instalar nada:**\nhttps://is.gd/rotatycoon\n\n📱 Funciona no **celular** e 💻 também no **computador**, direto no navegador.\n\n⚠️ **Por enquanto, a entrada é só por esse link.** O jogo ainda não está na Play Store: estamos esperando a liberação do Google. Quando sair, avisamos em **atualizações**.\n🚛 Quer ajudar a chegar lá? Veja a sala **quero-testar**.\n🔒 Ficou na dúvida se é seguro? Veja a sala **é-seguro**.\n\n**Por onde começar**\n• Leia as **regras**\n• Escolha seu cargo em **cargos**\n• Conte o que achou em **conversa**\n• Achou um problema? Escreva em **erros**\n• Teve uma ideia? Escreva em **ideias**"
     },
     {
-     "nome": "quero-testar", "depois": "boas-vindas",
-     "soLeitura": true,
-     "assunto": "Inscrição para testar o jogo pela Play Store",
-     "texto": "**Procura-se 20 motoristas para testar o jogo na Play Store** 🚛\n\n📋 **Inscrição:** https://forms.gle/F6wuCbXaop8RBLYh7\n\nO jogo está em análise no Google. Para entrar na Play Store, ele precisa de pessoas testando por **14 dias seguidos**.\n\n**Quem pode**\n• Quem tem celular Android\n• Quem tem 18 anos ou mais, ou de 13 a 17 com autorização do responsável\n\n**Como funciona**\n**1.** Preencha a inscrição com o Gmail que você usa na Play Store\n**2.** Quando o Google liberar, o link chega no seu e-mail\n**3.** Aceite o convite, instale e jogue um pouco\n**4.** Fique no teste por 14 dias\n\n🔒 **Seus dados**\nPedimos só o Gmail, um nome ou apelido e a faixa de idade. Serve apenas para liberar o teste. Nunca pedimos senha, código, cartão nem Pix.\n\n⚠️ Não poste o seu e-mail nas salas do Discord. Use só a inscrição."
-    },
-    {
      "nome": "é-seguro",
      "soLeitura": true,
      "assunto": "Por que a entrada é por link e como conferir que é seguro",
@@ -102,8 +96,8 @@
    "nome": "🧪 TESTADORES",
    "salas": [
     {
-     "nome": "quero-testar", "depois": "boas-vindas",
-     "assunto": "Quer testar o jogo antes do lançamento? Avise aqui. Não escreva seu e-mail na sala"
+     "nome": "quero-testar",
+     "assunto": "Inscrição para testar pela Play Store: https://forms.gle/F6wuCbXaop8RBLYh7 Não poste o seu e-mail na sala"
     },
     {
      "nome": "relatos-do-teste",

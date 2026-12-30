@@ -116,7 +116,8 @@ async function postsMarcados() {
   for (const a of agenda) await tenta(`Agenda ${a.em}`, async () => {
     const falta = Date.parse(a.em + ':00Z') - agora, c = acha(a.sala, 0);
     if (!c || falta > 0 || falta < -48 * 36e5 || (await minhas(c.id)).some(m => m.content.trim() === a.texto.trim())) return;
-    await manda(c.id, a.texto, (a.arquivos || []).map(f => new URL(`./${f}`, import.meta.url)));
+    const m = await manda(c.id, a.texto, (a.arquivos || []).map(f => new URL(`./${f}`, import.meta.url)));
+    if (a.fixar) await api('PUT', `/channels/${c.id}/messages/pins/${m.id}`).catch(e => console.log('Sem permissão para fixar: ' + e.message));
     n++;
   });
   console.log(`Posts marcados que sairam agora: ${n}`);
@@ -132,9 +133,10 @@ for (const cat of plano.categorias) {
       const trava = s.soLeitura ? [
         { id: eu.id, type: 1, allow: soma(P.ver, P.falar, P.link), deny: '0' },
         { id: casa, type: 0, allow: soma(P.ver, P.reagir, P.historico), deny: soma(P.falar, P.topico, P.topicoP, P.falarTopico) }] : undefined;
-      c = await api('POST', `/guilds/${casa}/channels`, { name: s.nome, type: s.voz ? 2 : 0, parent_id: pai.id, topic: s.voz ? undefined : s.assunto, permission_overwrites: trava, position: s.depois ? acha(s.depois, 0)?.position : undefined });
+      c = await api('POST', `/guilds/${casa}/channels`, { name: s.nome, type: s.voz ? 2 : 0, parent_id: pai.id, topic: s.voz ? undefined : s.assunto, permission_overwrites: trava });
       canais.push(c); feitos++;
     }
+    else if (!s.voz && s.assunto && c.topic !== s.assunto) await tenta(`Assunto de ${s.nome}`, () => api('PATCH', `/channels/${c.id}`, { topic: s.assunto }));
     if (s.texto) {
       const ja = await fixa(c.id);
       if (!ja) await manda(c.id, s.texto, s.imagem ? [new URL(`./fixas/${s.imagem}.jpg`, import.meta.url)] : []);

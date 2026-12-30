@@ -10,9 +10,10 @@ async function api(metodo, rota, corpo, vez = 0, fotos = []) {
   const headers = { Authorization: `Bot ${BOT}` };
   let body = corpo && JSON.stringify(corpo);
   if (fotos.length) {
+    const fim = f => (/\.mp4$/.test(f.pathname) ? 'mp4' : 'jpg');
     body = new FormData();
-    body.append('payload_json', JSON.stringify({ ...corpo, attachments: fotos.map((f, i) => ({ id: i, filename: `rota-tycoon-${i + 1}.jpg` })) }));
-    fotos.forEach((f, i) => body.append(`files[${i}]`, new Blob([fs.readFileSync(f)], { type: 'image/jpeg' }), `rota-tycoon-${i + 1}.jpg`));
+    body.append('payload_json', JSON.stringify({ ...corpo, attachments: fotos.map((f, i) => ({ id: i, filename: `rota-tycoon-${i + 1}.${fim(f)}` })) }));
+    fotos.forEach((f, i) => body.append(`files[${i}]`, new Blob([fs.readFileSync(f)], { type: fim(f) === 'mp4' ? 'video/mp4' : 'image/jpeg' }), `rota-tycoon-${i + 1}.${fim(f)}`));
   } else headers['Content-Type'] = 'application/json';
   const r = await fetch(API + rota, { method: metodo, headers, body });
   if (r.status === 429 && vez < 6) { const j = await r.json().catch(() => ({})); await dorme((j.retry_after || 2) * 1000 + 250); return api(metodo, rota, corpo, vez + 1, fotos); }
@@ -54,7 +55,7 @@ await tenta('Convite', async () => {
   console.log(`CONVITE FIXO https://discord.gg/${n.code} novo; o antigo ${c ? 'vence em ' + c.expires_at : 'nao existe mais'}`);
 });
 const acha = (nome, tipo) => canais.find(c => c.type === tipo && limpo(c.name) === limpo(nome));
-const minhas = async id => (await api('GET', `/channels/${id}/messages?limit=50`)).filter(m => m.author.id === eu.id);
+const minhas = async id => (await api('GET', `/channels/${id}/messages?limit=100`)).filter(m => m.author.id === eu.id);
 const manda = (id, content, fotos = [], todos = false) => api('POST', `/channels/${id}/messages`, { content, flags: 4, allowed_mentions: { parse: todos ? ['everyone'] : [] } }, 0, fotos);
 // o texto fixo da sala e a primeira mensagem do robo, a mais antiga
 const fixa = async id => (await api('GET', `/channels/${id}/messages?limit=50&after=0`)).filter(m => m.author.id === eu.id).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1))[0];
@@ -83,17 +84,19 @@ async function entregaCargos() {
   console.log(`Cargos entregues agora: ${dados}`);
 }
 
-// --- conversa do dia: uma mensagem por sala, cada uma no seu horario ---
+// --- conversa do dia: cada sala tem um ou mais horarios, e em cada horario sai uma mensagem diferente ---
+const local = t => new Date(t - 3 * 36e5), agora = local(Date.now()), dia = Math.floor(agora / 864e5);
+const agenda = JSON.parse(fs.readFileSync(new URL('./agenda.json', import.meta.url))), daAgenda = new Set(agenda.map(a => a.texto.trim()));
 async function conversaDoDia() {
   const falas = JSON.parse(fs.readFileSync(new URL('./diario.json', import.meta.url)));
-  const local = t => new Date(t - 3 * 36e5), agora = local(Date.now()), dia = Math.floor(agora / 864e5), semana = (agora.getUTCDay() + 6) % 7, album = fotosDe('img');
+  const semana = (agora.getUTCDay() + 6) % 7, album = fotosDe('img');
   let postadas = 0;
-  for (const [sala, hora] of Object.entries(plano.diario)) await tenta(`Conversa em ${sala}`, async () => {
-    const c = acha(sala, 0);
-    if (!c || agora.getUTCHours() < hora) return;
-    const meus = await minhas(c.id);
-    if (meus.some(m => Math.floor(local(Date.parse(m.timestamp)) / 864e5) === dia)) return;
-    let l = falas[sala], n = dia, f;
+  for (const [sala, quando] of Object.entries(plano.diario)) await tenta(`Conversa em ${sala}`, async () => {
+    const c = acha(sala, 0), horas = [quando].flat(), devidas = horas.filter(h => agora.getUTCHours() >= h).length;
+    if (!c || !devidas) return;
+    const meus = (await minhas(c.id)).filter(m => !daAgenda.has(m.content.trim())), feitas = meus.filter(m => Math.floor(local(Date.parse(m.timestamp)) / 864e5) === dia).length;
+    if (feitas >= devidas) return;
+    let l = falas[sala], n = dia * horas.length + feitas, f;
     if (sala === 'desafio-da-semana') {
       const jaTem = meus.some(m => m.content.includes('Desafio da semana:') && dia - Math.floor(local(Date.parse(m.timestamp)) / 864e5) <= semana);
       if (jaTem && semana) { l = falas['desafio-lembrete']; n = semana - 1; } else n = Math.floor((dia + 3) / 7);
@@ -105,7 +108,18 @@ async function conversaDoDia() {
   });
   console.log(`Mensagens do dia postadas agora: ${postadas}`);
 }
-if (process.env.MODO === 'rotina') { await tenta('Entrega de cargos', entregaCargos); await conversaDoDia(); process.exit(0); }
+// --- agenda: posts com data marcada, com foto ou video. Sai uma vez so, ate dois dias depois do horario ---
+async function postsMarcados() {
+  let n = 0;
+  for (const a of agenda) await tenta(`Agenda ${a.em}`, async () => {
+    const falta = Date.parse(a.em + ':00Z') - agora, c = acha(a.sala, 0);
+    if (!c || falta > 0 || falta < -48 * 36e5 || (await minhas(c.id)).some(m => m.content.trim() === a.texto.trim())) return;
+    await manda(c.id, a.texto, (a.arquivos || []).map(f => new URL(`./${f}`, import.meta.url)));
+    n++;
+  });
+  console.log(`Posts marcados que sairam agora: ${n}`);
+}
+if (process.env.MODO === 'rotina') { await tenta('Entrega de cargos', entregaCargos); await postsMarcados(); await conversaDoDia(); process.exit(0); }
 let feitos = 0;
 for (const cat of plano.categorias) {
   let pai = acha(cat.nome, 4);
@@ -148,4 +162,5 @@ else {
   console.log(`Novidade postada com ${prints.length} imagens. Chamou todos: ${r.mention_everyone}`);
 }
 await tenta('Entrega de cargos', entregaCargos);
+await postsMarcados();
 await conversaDoDia();

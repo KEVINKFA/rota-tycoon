@@ -9,7 +9,7 @@
      "nome": "boas-vindas",
      "soLeitura": true,
      "assunto": "Comece por aqui",
-     "texto": "**Bem-vindo ao Rota Tycoon!** 🚚\n\nUm jogo brasileiro de caminhão: você dirige, faz entregas e cresce a sua própria transportadora.\n\n**Jogue agora pelo link, sem instalar nada:**\nhttps://is.gd/rotatycoon\n\n⚠️ **Por enquanto, a entrada é só por esse link.** O jogo ainda não está na Play Store: estamos esperando a liberação do Google. Quando sair, avisamos em **atualizações**.\n🔒 Ficou na dúvida se é seguro? Veja a sala **é-seguro**.\n\n**Por onde começar**\n• Leia as **regras**\n• Escolha seu cargo em **cargos**\n• Conte o que achou em **conversa**\n• Achou um problema? Escreva em **erros**\n• Teve uma ideia? Escreva em **ideias**"
+     "texto": "**Bem-vindo ao Rota Tycoon!** 🚚\n\nUm jogo brasileiro de caminhão: você dirige, faz entregas e cresce a sua própria transportadora.\n\n**Jogue agora pelo link, sem instalar nada:**\nhttps://is.gd/rotatycoon\n\n📱 Funciona no **celular** e 💻 também no **computador**, direto no navegador.\n\n⚠️ **Por enquanto, a entrada é só por esse link.** O jogo ainda não está na Play Store: estamos esperando a liberação do Google. Quando sair, avisamos em **atualizações**.\n🔒 Ficou na dúvida se é seguro? Veja a sala **é-seguro**.\n\n**Por onde começar**\n• Leia as **regras**\n• Escolha seu cargo em **cargos**\n• Conte o que achou em **conversa**\n• Achou um problema? Escreva em **erros**\n• Teve uma ideia? Escreva em **ideias**"
     },
     {
      "nome": "é-seguro",
@@ -40,7 +40,7 @@
      "nome": "perguntas-frequentes",
      "soLeitura": true,
      "assunto": "As respostas mais pedidas",
-     "texto": "**Perguntas frequentes**\n\n**O jogo é de graça?**\nSim. É só abrir o link e jogar.\n\n**Já está na Play Store?**\nAinda não. Estamos esperando a liberação do Google. Por enquanto, a entrada é só pelo link: https://is.gd/rotatycoon\n\n**O link tem vírus?**\nNão. O jogo abre no navegador e não instala nada. Na sala **é-seguro** tem como conferir você mesmo.\n\n**Preciso de um celular forte?**\nNão. Se esquentar ou travar, abra a engrenagem e escolha um gráfico mais leve.\n\n**Onde fica salva a minha empresa?**\nNo próprio aparelho. Para levar a outro aparelho, abra a engrenagem, faça o código e cole no jogo novo em **Já tenho uma empresa**. O código guarda o seu progresso, então não mostre para ninguém.\n\n**O caminhão freia sozinho. Por quê?**\nÉ a ajuda para dirigir. Dá para desligar nas configurações.\n\n**Tem em outro idioma?**\nSim: português, inglês e espanhol.\n\n**Diamante custa dinheiro de verdade?**\nNão. Você ganha jogando."
+     "texto": "**Perguntas frequentes**\n\n**O jogo é de graça?**\nSim. É só abrir o link e jogar.\n\n**Já está na Play Store?**\nAinda não. Estamos esperando a liberação do Google. Por enquanto, a entrada é só pelo link: https://is.gd/rotatycoon\n\n**O link tem vírus?**\nNão. O jogo abre no navegador e não instala nada. Na sala **é-seguro** tem como conferir você mesmo.\n\n**Dá para jogar no computador?**\nSim! Abra o mesmo link no navegador do PC. **W A S D** ou as setas dirigem, **espaço** buzina, **Q** e **E** dão seta, **L** liga os faróis, **C** troca a câmera, **R** engata a ré e **Esc** pausa.\n\n**Preciso de um celular forte?**\nNão. Se esquentar ou travar, abra a engrenagem e escolha um gráfico mais leve.\n\n**Onde fica salva a minha empresa?**\nNo próprio aparelho. Para levar a outro aparelho, abra a engrenagem, faça o código e cole no jogo novo em **Já tenho uma empresa**. O código guarda o seu progresso, então não mostre para ninguém.\n\n**O caminhão freia sozinho. Por quê?**\nÉ a ajuda para dirigir. Dá para desligar nas configurações.\n\n**Tem em outro idioma?**\nSim: português, inglês e espanhol.\n\n**Diamante custa dinheiro de verdade?**\nNão. Você ganha jogando."
     },
     {
      "nome": "dicas",
@@ -168,10 +168,20 @@
  ],
  "diario": {
   "apresente-se": 9,
-  "conversa": 9,
-  "dúvidas": 10,
+  "conversa": [
+   9,
+   14,
+   20
+  ],
+  "dúvidas": [
+   10,
+   18
+  ],
   "meu-caminhão": 12,
-  "ideias": 13,
+  "ideias": [
+   13,
+   21
+  ],
   "prints-e-vídeos": 15,
   "erros": 16,
   "quero-testar": 17,

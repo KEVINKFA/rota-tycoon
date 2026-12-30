@@ -36,6 +36,12 @@ jobs:
             echo "ROTA_SENHA=$SENHA" >> "$GITHUB_ENV"
             echo "tem=sim" >> "$GITHUB_OUTPUT"
           fi
+      # avisos pela internet: so entram quando o segredo ROTA_FIREBASE existir (conteudo do google-services.json)
+      - name: Preparar o Firebase
+        env:
+          ROTA_FIREBASE: ${{ secrets.ROTA_FIREBASE }}
+        run: |
+          if [ -n "$ROTA_FIREBASE" ]; then printf '%s' "$ROTA_FIREBASE" > projeto/app/google-services.json && echo "Firebase ligado"; else echo "Sem Firebase: ficam os avisos do celular"; fi
       - name: Gerar a versão de teste
         if: steps.chave.outputs.tem == 'nao'
         working-directory: projeto

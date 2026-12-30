@@ -1,0 +1,31 @@
+# Manda um aviso para quem ligou os avisos no aplicativo. So roda quando alguem aperta o botao, e so com o segredo ROTA_AVISOS.
+name: Avisar no celular
+on:
+  workflow_dispatch:
+    inputs:
+      titulo: { description: 'Título', required: true }
+      texto: { description: 'Texto', required: true }
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          CONTA: ${{ secrets.ROTA_AVISOS }}
+          TITULO: ${{ inputs.titulo }}
+          TEXTO: ${{ inputs.texto }}
+        run: |
+          cat > avisar.mjs <<'F'
+          import crypto from 'node:crypto';
+          if (!process.env.CONTA) { console.log('::error::Falta o segredo ROTA_AVISOS'); process.exit(1); }
+          const c = JSON.parse(process.env.CONTA), b = x => Buffer.from(JSON.stringify(x)).toString('base64url'), t = Math.floor(Date.now() / 1000);
+          const p = b({ alg: 'RS256', typ: 'JWT' }) + '.' + b({ iss: c.client_email, scope: 'https://www.googleapis.com/auth/firebase.messaging', aud: 'https://oauth2.googleapis.com/token', iat: t, exp: t + 600 });
+          const jwt = p + '.' + crypto.sign('RSA-SHA256', Buffer.from(p), c.private_key).toString('base64url');
+          const k = await (await fetch('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt }) })).json();
+          if (!k.access_token) { console.log('::error::A chave não foi aceita'); process.exit(1); }
+          const r = await fetch(`https://fcm.googleapis.com/v1/projects/${c.project_id}/messages:send`, { method: 'POST', headers: { Authorization: `Bearer ${k.access_token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: { topic: 'novidades', notification: { title: process.env.TITULO, body: process.env.TEXTO }, android: { notification: { channel_id: 'jogo' } } } }) });
+          console.log(r.ok ? 'Aviso enviado' : '::error::Não saiu: ' + r.status); process.exit(r.ok ? 0 : 1);
+          F
+          node avisar.mjs

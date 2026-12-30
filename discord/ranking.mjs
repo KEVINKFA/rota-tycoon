@@ -18,7 +18,7 @@ export function feio(t) {
 }
 export const nomeBom = t => /^[\p{L}\p{N}][\p{L}\p{N} .&'-]{1,17}$/u.test(t) && !feio(t);
 // o maior valor que uma empresa honesta alcanca com aquele numero de entregas e nivel, com folga
-export const teto = x => 3e5 + x.e * 9e4 * Math.max(1, x.n / 6) + x.n * 6e5;
+export const teto = x => 2e5 + x.e * 3.6e4 * Math.max(1, x.n / 6) + x.n * 2.4e5;
 export function le(txt) {
   const m = /RICO-([\w-]{20,400})/.exec(String(txt || '').slice(0, 1500));
   if (!m) return { erro: 'sem código' };

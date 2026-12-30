@@ -46,6 +46,13 @@ await tenta('Cargos', async () => {
   for (const c of plano.cargos || []) if (!tem.some(t => limpo(t.name) === limpo(c.nome))) await api('POST', `/guilds/${casa}/roles`, { name: c.nome, color: c.cor, hoist: !!c.separado, permissions: '0', mentionable: false });
 });
 let canais = await api('GET', `/guilds/${casa}/channels`);
+// convite que nunca vence: confere o que ja usamos e, se ele tiver prazo, cria um sem prazo
+await tenta('Convite', async () => {
+  const c = await api('GET', `/invites/${plano.convite}?with_expiration=true`).catch(() => null);
+  if (c && !c.expires_at) return console.log(`CONVITE FIXO https://discord.gg/${plano.convite} sem prazo`);
+  const porta = canais.find(x => x.type === 0 && x.name === 'boas-vindas'), n = await api('POST', `/channels/${porta.id}/invites`, { max_age: 0, max_uses: 0, unique: false });
+  console.log(`CONVITE FIXO https://discord.gg/${n.code} novo; o antigo ${c ? 'vence em ' + c.expires_at : 'nao existe mais'}`);
+});
 const acha = (nome, tipo) => canais.find(c => c.type === tipo && limpo(c.name) === limpo(nome));
 const minhas = async id => (await api('GET', `/channels/${id}/messages?limit=50`)).filter(m => m.author.id === eu.id);
 const manda = (id, content, fotos = [], todos = false) => api('POST', `/channels/${id}/messages`, { content, allowed_mentions: { parse: todos ? ['everyone'] : [] } }, 0, fotos);

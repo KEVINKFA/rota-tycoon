@@ -61,8 +61,8 @@ jobs:
       - name: Deixar pronto para a página
         if: steps.chave.outputs.tem == 'sim' && github.ref == 'refs/heads/main'
         run: |
-          mkdir saida && cp projeto/app/build/outputs/apk/release/*.apk saida/rota-tycoon.apk && cd saida
-          sha256sum rota-tycoon.apk > conferir.txt
-          git init -q -b aplicativo && git add rota-tycoon.apk conferir.txt
+          mkdir saida && cp projeto/app/build/outputs/apk/release/*.apk saida/rota-tycoon.apk && cp projeto/app/build/outputs/bundle/release/*.aab saida/rota-tycoon.aab && cd saida
+          sha256sum rota-tycoon.apk rota-tycoon.aab > conferir.txt
+          git init -q -b aplicativo && git add rota-tycoon.apk rota-tycoon.aab conferir.txt
           git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Aplicativo ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" aplicativo

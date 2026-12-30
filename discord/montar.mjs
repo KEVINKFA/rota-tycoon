@@ -2,6 +2,7 @@
 // Pode rodar quantas vezes quiser: só cria o que falta e nunca apaga nada.
 // Com MODO=rotina faz só a conversa do dia e os cargos.
 import fs from 'node:fs';
+import { ranking } from './ranking.mjs';
 const API = process.env.DISCORD_API || 'https://discord.com/api/v10', BOT = process.env.DISCORD_BOT;
 const P = { ver: 1n << 10n, falar: 1n << 11n, canais: 1n << 4n, cargos: 1n << 28n, servidor: 1n << 5n, reagir: 1n << 6n, link: 1n << 14n, anexo: 1n << 15n, historico: 1n << 16n, topico: 1n << 35n, topicoP: 1n << 36n, falarTopico: 1n << 38n };
 const soma = (...l) => l.reduce((a, b) => a | b, 0n).toString();
@@ -127,7 +128,9 @@ async function postsMarcados() {
 }
 // quantas pessoas estao no servidor, para acompanhar o crescimento
 await tenta('Contagem', async () => { const g = await api('GET', `/guilds/${casa}?with_counts=true`); console.log(`MEMBROS ${g.approximate_member_count} (com o robô), online ${g.approximate_presence_count}`); });
-if (process.env.MODO === 'rotina') { await tenta('Entrega de cargos', entregaCargos); await postsMarcados(); await conversaDoDia(); process.exit(0); }
+console.log(`ROBO ${eu.id}`);
+const fazRanking = () => tenta('Ranking', () => ranking({ api, acha, manda, fixa, eu, dorme }));
+if (process.env.MODO === 'rotina') { await fazRanking(); await tenta('Entrega de cargos', entregaCargos); await postsMarcados(); await conversaDoDia(); process.exit(0); }
 let feitos = 0;
 for (const cat of plano.categorias) {
   let pai = acha(cat.nome, 4);
@@ -150,6 +153,7 @@ for (const cat of plano.categorias) {
   }
 }
 console.log(`Salas e categorias criadas agora: ${feitos}`);
+await fazRanking();
 const nov = fs.readFileSync(new URL('../novidades.txt', import.meta.url), 'utf8').trim(), sala = acha(plano.salaDeNovidades, 0);
 if (nov.length > 2000) erro('novidades.txt passou de 2000 letras, o limite do Discord.');
 const antigas = await minhas(sala.id);

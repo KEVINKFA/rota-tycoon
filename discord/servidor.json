@@ -20,7 +20,7 @@
     {
      "nome": "ranking-dos-mais-ricos",
      "soLeitura": true,
-     "assunto": "A lista se atualiza sozinha, de hora em hora, das 8h às 23h"
+     "assunto": "A lista se atualiza sozinha, a cada poucos minutos"
     },
     {
      "nome": "é-seguro",
@@ -92,7 +92,7 @@
     {
      "nome": "entrar-no-ranking",
      "assunto": "Cole aqui a mensagem que o jogo cria em Menu, Ranking",
-     "texto": "🏆 **Entre no ranking dos mais ricos**\n\n**1.** Abra o jogo: https://is.gd/rotatycoon\n**2.** Toque em **Menu** e depois em **Ranking**\n**3.** Toque em **Entrar no ranking** e copie a mensagem\n**4.** Cole aqui **sem apagar nada**\n\n**Como saber se deu certo**\n✅ Você entrou. A lista em **ranking-dos-mais-ricos** muda de hora em hora, das 8h às 23h\n⚠️ Não deu certo. Copie a mensagem inteira do jogo e cole de novo\n\n**Ficou mais rico?** Mande de novo: vale sempre a sua mensagem mais nova.\n**Quer sair da lista?** Apague a sua mensagem.\n\n🔒 Aparecem só o nome do personagem, o nome da empresa e os números do jogo. Use um apelido, não o seu nome completo."
+     "texto": "🏆 **Entre no ranking dos mais ricos**\n\n**1.** Abra o jogo: https://is.gd/rotatycoon\n**2.** Toque em **Menu** e depois em **Ranking**\n**3.** Toque em **Entrar no ranking** e copie a mensagem\n**4.** Cole aqui **sem apagar nada**\n\n**Como saber se deu certo**\n✅ Você entrou. A lista em **ranking-dos-mais-ricos** muda a cada poucos minutos\n⚠️ Não deu certo. Copie a mensagem inteira do jogo e cole de novo\n\n**Ficou mais rico?** Mande de novo: vale sempre a sua mensagem mais nova.\n**Quer sair da lista?** Apague a sua mensagem.\n\n🔒 Aparecem só o nome do personagem, o nome da empresa e os números do jogo. Use um apelido, não o seu nome completo."
     },
     {
      "nome": "meu-caminhão",

@@ -35,7 +35,8 @@ const casa = casas[0].id, plano = JSON.parse(fs.readFileSync(new URL('./servidor
 const limpo = s => s.normalize('NFC').toLowerCase().trim();
 // o que e so enfeite ou cuidado nao pode impedir o resto: se faltar permissao, avisa e segue
 const tenta = async (nome, f) => { try { await f(); } catch (e) { console.log(`::warning::${nome}: ${e.message}`); } };
-await tenta('Ícone e proteção', async () => {
+const SO_RANK = process.env.MODO === 'ranking';
+if (!SO_RANK) await tenta('Ícone e proteção', async () => {
   const g = await api('GET', `/guilds/${casa}`), m = {};
   if (!g.icon) m.icon = 'data:image/png;base64,' + fs.readFileSync(new URL('./icone.png', import.meta.url)).toString('base64');
   if (g.verification_level < 1) m.verification_level = 1;
@@ -43,13 +44,13 @@ await tenta('Ícone e proteção', async () => {
   if (g.default_message_notifications === 0) m.default_message_notifications = 1;
   if (Object.keys(m).length) await api('PATCH', `/guilds/${casa}`, m);
 });
-await tenta('Cargos', async () => {
+if (!SO_RANK) await tenta('Cargos', async () => {
   const tem = await api('GET', `/guilds/${casa}/roles`);
   for (const c of plano.cargos || []) if (!tem.some(t => limpo(t.name) === limpo(c.nome))) await api('POST', `/guilds/${casa}/roles`, { name: c.nome, color: c.cor, hoist: !!c.separado, permissions: '0', mentionable: false });
 });
 let canais = await api('GET', `/guilds/${casa}/channels`);
 // convite que nunca vence: confere o que ja usamos e, se ele tiver prazo, cria um sem prazo
-await tenta('Convite', async () => {
+if (!SO_RANK) await tenta('Convite', async () => {
   const c = await api('GET', `/invites/${plano.convite}?with_expiration=true`).catch(() => null);
   if (c && !c.expires_at) return console.log(`CONVITE FIXO https://discord.gg/${plano.convite} sem prazo`);
   const porta = canais.find(x => x.type === 0 && x.name === 'boas-vindas'), n = await api('POST', `/channels/${porta.id}/invites`, { max_age: 0, max_uses: 0, unique: false });
@@ -60,6 +61,8 @@ const minhas = async id => (await api('GET', `/channels/${id}/messages?limit=100
 const manda = (id, content, fotos = [], todos = false) => api('POST', `/channels/${id}/messages`, { content, flags: 4, allowed_mentions: { parse: todos ? ['everyone'] : [] } }, 0, fotos);
 // o texto fixo da sala e a primeira mensagem do robo, a mais antiga
 const fixa = async id => (await api('GET', `/channels/${id}/messages?limit=50&after=0`)).filter(m => m.author.id === eu.id).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1))[0];
+// de poucos em poucos minutos: so confere os codigos novos e arruma a lista
+if (SO_RANK) { await ranking({ api, acha, manda, fixa, eu, dorme }); process.exit(0); }
 const pasta = n => new URL(`./${n}/`, import.meta.url), fotosDe = n => fs.existsSync(pasta(n)) ? fs.readdirSync(pasta(n)).filter(f => f.endsWith('.jpg')).sort().map(f => new URL(f, pasta(n))) : [];
 
 // --- cargos: quem toca no emoji ganha o cargo ---

@@ -132,7 +132,7 @@ for (const cat of plano.categorias) {
       const trava = s.soLeitura ? [
         { id: eu.id, type: 1, allow: soma(P.ver, P.falar, P.link), deny: '0' },
         { id: casa, type: 0, allow: soma(P.ver, P.reagir, P.historico), deny: soma(P.falar, P.topico, P.topicoP, P.falarTopico) }] : undefined;
-      c = await api('POST', `/guilds/${casa}/channels`, { name: s.nome, type: s.voz ? 2 : 0, parent_id: pai.id, topic: s.voz ? undefined : s.assunto, permission_overwrites: trava });
+      c = await api('POST', `/guilds/${casa}/channels`, { name: s.nome, type: s.voz ? 2 : 0, parent_id: pai.id, topic: s.voz ? undefined : s.assunto, permission_overwrites: trava, position: s.depois ? acha(s.depois, 0)?.position : undefined });
       canais.push(c); feitos++;
     }
     if (s.texto) {

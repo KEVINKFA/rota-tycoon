@@ -55,7 +55,7 @@ await tenta('Convite', async () => {
 });
 const acha = (nome, tipo) => canais.find(c => c.type === tipo && limpo(c.name) === limpo(nome));
 const minhas = async id => (await api('GET', `/channels/${id}/messages?limit=50`)).filter(m => m.author.id === eu.id);
-const manda = (id, content, fotos = [], todos = false) => api('POST', `/channels/${id}/messages`, { content, allowed_mentions: { parse: todos ? ['everyone'] : [] } }, 0, fotos);
+const manda = (id, content, fotos = [], todos = false) => api('POST', `/channels/${id}/messages`, { content, flags: 4, allowed_mentions: { parse: todos ? ['everyone'] : [] } }, 0, fotos);
 // o texto fixo da sala e a primeira mensagem do robo, a mais antiga
 const fixa = async id => (await api('GET', `/channels/${id}/messages?limit=50&after=0`)).filter(m => m.author.id === eu.id).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1))[0];
 const pasta = n => new URL(`./${n}/`, import.meta.url), fotosDe = n => fs.existsSync(pasta(n)) ? fs.readdirSync(pasta(n)).filter(f => f.endsWith('.jpg')).sort().map(f => new URL(f, pasta(n))) : [];
@@ -131,6 +131,12 @@ const nov = fs.readFileSync(new URL('../novidades.txt', import.meta.url), 'utf8'
 if (nov.length > 2000) erro('novidades.txt passou de 2000 letras, o limite do Discord.');
 const LINK = 'https://is.gd/rotatycoon', antigas = await minhas(sala.id);
 for (const a of antigas) { const t = a.content.replace(/https:\/\/claude\.ai\/artifact\/\w+/g, LINK); if (t !== a.content) { await api('PATCH', `/channels/${sala.id}/messages/${a.id}`, { content: t }); console.log('Link trocado em uma novidade antiga.'); } }
+// o cartao automatico do link mostra um nome que nao e o do jogo: tira de todas as mensagens
+await tenta('Cartões de link', async () => {
+  let n = 0;
+  for (const c of canais.filter(c => c.type === 0)) for (const m of await minhas(c.id).catch(() => [])) if (m.embeds.length && !(m.flags & 4)) { await api('PATCH', `/channels/${c.id}/messages/${m.id}`, { flags: (m.flags || 0) | 4 }); n++; await dorme(300); }
+  console.log(`Cartões de link tirados: ${n}`);
+});
 // toda novidade chama todo mundo e leva os prints da pasta discord/novidades
 const chamada = `@everyone\n\n${nov}`;
 if (chamada.length > 2000) erro('novidades.txt passou do limite do Discord com a chamada.');

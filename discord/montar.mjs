@@ -150,8 +150,20 @@ for (const cat of plano.categorias) {
 console.log(`Salas e categorias criadas agora: ${feitos}`);
 const nov = fs.readFileSync(new URL('../novidades.txt', import.meta.url), 'utf8').trim(), sala = acha(plano.salaDeNovidades, 0);
 if (nov.length > 2000) erro('novidades.txt passou de 2000 letras, o limite do Discord.');
-const LINK = 'https://is.gd/rotatycoon', antigas = await minhas(sala.id);
-for (const a of antigas) { const t = a.content.replace(/https:\/\/claude\.ai\/artifact\/\w+/g, LINK); if (t !== a.content) { await api('PATCH', `/channels/${sala.id}/messages/${a.id}`, { content: t }); console.log('Link trocado em uma novidade antiga.'); } }
+const antigas = await minhas(sala.id);
+// o jogo agora e pela Play Store: tira o endereco antigo de tudo o que o robo ja escreveu
+const TESTE = '📲 Jogue pela Play Store: faça a inscrição em https://forms.gle/F6wuCbXaop8RBLYh7 e, em até 24 horas, abra o convite: https://play.google.com/apps/testing/com.rotatycoon.app';
+const VELHO = /is\.gd\/rotatycoon|claude\.ai\/artifact\//, SOBRA = /ainda não está na Play Store|abre no navegador|jogando pelo link/i;
+await tenta('Endereço antigo', async () => {
+  let n = 0;
+  for (const c of canais.filter(c => c.type === 0)) for (const v of await minhas(c.id).catch(() => [])) if (VELHO.test(v.content)) {
+    let ja = false;
+    const t = v.content.split('\n').flatMap(l => VELHO.test(l) ? (ja ? [] : (ja = true, [TESTE])) : SOBRA.test(l) ? [] : [l]).join('\n').replace(/\n{3,}/g, '\n\n');
+    if (t.length > 2000) { console.log(`Texto longo demais em ${c.name}`); continue; }
+    await api('PATCH', `/channels/${c.id}/messages/${v.id}`, { content: t, allowed_mentions: { parse: [] } }); v.content = t; n++; await dorme(300);
+  }
+  console.log(`Mensagens com o endereço antigo trocadas: ${n}`);
+});
 // o cartao automatico do link mostra um nome que nao e o do jogo: tira de todas as mensagens
 await tenta('Cartões de link', async () => {
   let n = 0;
@@ -162,6 +174,11 @@ await tenta('Cartões de link', async () => {
 const chamada = `@everyone\n\n${nov}`;
 if (chamada.length > 2000) erro('novidades.txt passou do limite do Discord com a chamada.');
 if (antigas.some(m => [nov, chamada].includes(m.content.trim()))) console.log('Esta novidade já estava na sala.');
+else if (antigas.some(m => m.content.includes(nov.split('\n')[0]))) { // mesmo titulo: corrige o aviso no lugar, sem chamar todo mundo de novo
+  const v = antigas.find(m => m.content.includes(nov.split('\n')[0]));
+  await api('PATCH', `/channels/${sala.id}/messages/${v.id}`, { content: chamada, allowed_mentions: { parse: [] } });
+  console.log('Novidade corrigida no lugar.');
+}
 else {
   const prints = fotosDe('novidades').slice(0, 10);
   if (!prints.length) erro('Falta o print da novidade em discord/novidades.');

@@ -18,6 +18,11 @@
      "texto": "🎁 **Presente da semana**\n\nToda **quarta-feira** sai um código novo nesta sala. Cada um vale **10 diamantes** no jogo, e o seu primeiro também libera a pintura **Comboio**, que não existe em nenhum outro lugar.\n\n**Como usar**\n**1.** Copie o código mais novo, aqui embaixo\n**2.** No jogo, abra **Menu** e toque em **Presente do Discord**\n**3.** Cole o código e toque em **Pegar o presente**\n\n🎮 Jogar: https://is.gd/rotatycoon\n\nVocê não paga nada, e nunca pedimos senha. Conhece alguém que quer a pintura? Mande o convite: https://is.gd/rotadiscord"
     },
     {
+     "nome": "ranking-dos-mais-ricos",
+     "soLeitura": true,
+     "assunto": "A lista se atualiza sozinha, de hora em hora, das 8h às 23h"
+    },
+    {
      "nome": "é-seguro",
      "soLeitura": true,
      "assunto": "Por que a entrada é por link e como conferir que é seguro",
@@ -84,6 +89,11 @@
   {
    "nome": "📸 GARAGEM",
    "salas": [
+    {
+     "nome": "entrar-no-ranking",
+     "assunto": "Cole aqui a mensagem que o jogo cria em Menu, Ranking",
+     "texto": "🏆 **Entre no ranking dos mais ricos**\n\n**1.** Abra o jogo: https://is.gd/rotatycoon\n**2.** Toque em **Menu** e depois em **Ranking**\n**3.** Toque em **Entrar no ranking** e copie a mensagem\n**4.** Cole aqui **sem apagar nada**\n\n**Como saber se deu certo**\n✅ Você entrou. A lista em **ranking-dos-mais-ricos** muda de hora em hora, das 8h às 23h\n⚠️ Não deu certo. Copie a mensagem inteira do jogo e cole de novo\n\n**Ficou mais rico?** Mande de novo: vale sempre a sua mensagem mais nova.\n**Quer sair da lista?** Apague a sua mensagem.\n\n🔒 Aparecem só o nome do personagem, o nome da empresa e os números do jogo. Use um apelido, não o seu nome completo."
+    },
     {
      "nome": "meu-caminhão",
      "assunto": "Mostre seu caminhão arqueado, rebaixado ou original"

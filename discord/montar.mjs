@@ -125,6 +125,8 @@ async function postsMarcados() {
   });
   console.log(`Posts marcados que sairam agora: ${n}`);
 }
+// quantas pessoas estao no servidor, para acompanhar o crescimento
+await tenta('Contagem', async () => { const g = await api('GET', `/guilds/${casa}?with_counts=true`); console.log(`MEMBROS ${g.approximate_member_count} (com o robô), online ${g.approximate_presence_count}`); });
 if (process.env.MODO === 'rotina') { await tenta('Entrega de cargos', entregaCargos); await postsMarcados(); await conversaDoDia(); process.exit(0); }
 let feitos = 0;
 for (const cat of plano.categorias) {

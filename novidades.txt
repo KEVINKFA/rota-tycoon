@@ -1,20 +1,23 @@
-**Atualização: cabine nova e trânsito que dá seta!** 🚛
+**Atualização grande: Estúdio do caminhão, empresa viva e Ano Novo!** 🎆🚛
 
 **O que é novo**
-• **Cabine refeita por dentro:** bancos, portas, câmbio, pedais e relógios que funcionam: giros, diesel, ar e temperatura (primeira imagem)
-• **O trânsito dá seta** antes de mudar de faixa, espera ter espaço e vira devagar (segunda imagem)
-• **O terreno da empresa agora abre no nível 3.** Dá para construir garagem, posto, praça e muito mais (quarta imagem)
-• O botão do farol agora faz som
+• **Estúdio do caminhão** (primeira imagem): qualquer cor, fosco, cromado ou que muda de cor, neon, vidros, frase na traseira e placa. Vem com o passe dourado, que hoje é teste: **ninguém paga nada**
+• **A equipe tem rotina:** chega, almoça em turnos, trabalha e vai para casa. Toque em alguém para ver o que está fazendo
+• **Menu novo**, que mostra o que está esperando por você
+• **12 prédios refeitos** no terreno e personagens mais caprichados
+• **Velocímetro novo**, com a marca do limite da estrada
+• **Fogos de Ano Novo** nas viagens à noite, e 10 diamantes de presente
+• 💻 **Dá para jogar no computador!** Mesmo link. W A S D dirige, espaço buzina e Esc mostra as outras teclas
 
 **O que arrumamos**
-• O caminhão batia no outro na hora de estacionar no pátio. Agora sai e entra um de cada vez
-• O táxi passava por cima do caminhão na frente da empresa
-• A empilhadeira pegava a caixa do nada. Agora tira de uma pilha e coloca na outra (terceira imagem)
-• O mato da estrada estava feio
-• O mirante flutuava em cima do morro
+• A viagem para o porto às vezes não abria
+• A água cobria a estrada em algumas viagens
+• Carros e caminhões do pátio estavam com tamanhos diferentes
+• Gente e caminhão se atravessavam no pátio
+• Proteção contra trapaça na corrida entre amigos
 
 **Como jogar**
 Por enquanto, só por este link: https://is.gd/rotatycoon
-O jogo ainda não está na Play Store, estamos esperando a liberação do Google. Abre no navegador e não instala nada. Quer conferir se é seguro? Veja a sala **é-seguro**.
+Ainda não está na Play Store, estamos esperando a liberação do Google. Abre no navegador e não instala nada. Quer conferir? Veja a sala **é-seguro**.
 
-O que você construiria primeiro no seu terreno? Conte na sala **ideias**!
+Mostre o seu caminhão em **meu-caminhão**! Que frase vai na traseira?

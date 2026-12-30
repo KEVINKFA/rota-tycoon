@@ -1,1 +1,65 @@
-[]
+[
+ {
+  "em": "2026-12-30T12:30",
+  "sala": "clipes-e-destaques",
+  "texto": "🎬 **Vídeo novo:** até onde você tem coragem de arquear?\n\nPassa na lombada ou fica pendurado? Responda aqui.",
+  "arquivos": [
+   "videos/arqueado.mp4"
+  ]
+ },
+ {
+  "em": "2026-12-30T16:00",
+  "sala": "meu-caminhão",
+  "texto": "🎨 **Assim funciona o Estúdio do caminhão.** Dá para usar qualquer cor e escrever a sua frase na traseira.\n\nMonte o seu e poste o print aqui. Qual frase você colocou?\nhttps://is.gd/rotatycoon",
+  "arquivos": [
+   "videos/estudio.mp4"
+  ]
+ },
+ {
+  "em": "2026-12-31T12:30",
+  "sala": "clipes-e-destaques",
+  "texto": "🎆 **Vídeo de Ano Novo**, para quem vai passar a virada na estrada.\n\nMande para um caminhoneiro que você ama.",
+  "arquivos": [
+   "videos/ano-novo.mp4"
+  ]
+ },
+ {
+  "em": "2026-12-31T20:00",
+  "sala": "conversa",
+  "texto": "🎆 Hoje e amanhã tem **fogos de Ano Novo** nas viagens à noite, e um presente de 10 diamantes para quem abrir o jogo.\n\nPegou uma foto bonita? Poste em **prints-e-vídeos**. Feliz Ano Novo para todo mundo da estrada!"
+ },
+ {
+  "em": "2027-01-01T10:00",
+  "sala": "conversa",
+  "texto": "Feliz 2027! 🚛 Qual é a meta da sua empresa neste ano: mais caminhões, mais cidades ou o prédio mais alto?"
+ },
+ {
+  "em": "2027-01-01T19:00",
+  "sala": "clipes-e-destaques",
+  "texto": "🗺️ **Que cidade é essa?** São três cidades do jogo para adivinhar.\n\nConte aqui quantas você acertou, sem dar a resposta para os outros!",
+  "arquivos": [
+   "videos/cidades.mp4"
+  ]
+ },
+ {
+  "em": "2027-01-02T19:00",
+  "sala": "clipes-e-destaques",
+  "texto": "🏢 **Do zero à frota:** um caminhão, uma salinha e muito trabalho.\n\nEm que nível está a sua empresa?",
+  "arquivos": [
+   "videos/do-zero.mp4"
+  ]
+ },
+ {
+  "em": "2027-01-03T11:00",
+  "sala": "ideias",
+  "texto": "🤝 Estamos **estudando** o multiplayer com amigos. Ainda não tem data, e a sua opinião ajuda.\n\nO que você prefere?\n**1.** Viajar em comboio com os amigos\n**2.** Disputar quem entrega primeiro\n**3.** Cuidar da mesma empresa juntos"
+ },
+ {
+  "em": "2027-01-03T19:00",
+  "sala": "clipes-e-destaques",
+  "texto": "🔒 **\"Esse jogo tem vírus?\"** Fizemos um vídeo mostrando a verificação do próprio celular.\n\nMande para aquele amigo desconfiado. O link oficial é só este: https://is.gd/rotatycoon",
+  "arquivos": [
+   "videos/seguro.mp4"
+  ]
+ }
+]

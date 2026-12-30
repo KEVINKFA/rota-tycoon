@@ -111,6 +111,8 @@ async function conversaDoDia() {
 // --- agenda: posts com data marcada, com foto ou video. Sai uma vez so, ate dois dias depois do horario ---
 async function postsMarcados() {
   let n = 0;
+  const faltam = [...new Set(agenda.map(a => a.sala))].filter(x => !acha(x, 0));
+  if (faltam.length) console.log(`::warning::Sala da agenda nao encontrada: ${faltam.join(', ')}. Salas: ${canais.map(c => c.name + ':' + c.type).join(' ')}`);
   for (const a of agenda) await tenta(`Agenda ${a.em}`, async () => {
     const falta = Date.parse(a.em + ':00Z') - agora, c = acha(a.sala, 0);
     if (!c || falta > 0 || falta < -48 * 36e5 || (await minhas(c.id)).some(m => m.content.trim() === a.texto.trim())) return;

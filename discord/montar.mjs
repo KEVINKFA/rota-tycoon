@@ -116,6 +116,9 @@ async function postsMarcados() {
   for (const a of agenda) await tenta(`Agenda ${a.em}`, async () => {
     const falta = Date.parse(a.em + ':00Z') - agora, c = acha(a.sala, 0);
     if (!c || falta > 0 || falta < -48 * 36e5 || (await minhas(c.id)).some(m => m.content.trim() === a.texto.trim())) return;
+    // aviso que ficou velho: troca o texto no lugar, sem postar outro
+    const velho = (await minhas(c.id)).filter(m => (a.troca || []).some(t => m.content.startsWith(t)));
+    if (velho.length) { for (const v of velho) await api('PATCH', `/channels/${c.id}/messages/${v.id}`, { content: a.texto, allowed_mentions: { parse: [] } }); console.log(`Avisos velhos trocados: ${velho.length}`); return; }
     const m = await manda(c.id, a.texto, (a.arquivos || []).map(f => new URL(`./${f}`, import.meta.url)));
     if (a.fixar) await api('PUT', `/channels/${c.id}/messages/pins/${m.id}`).catch(e => console.log('Sem permissão para fixar: ' + e.message));
     n++;

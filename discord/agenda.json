@@ -19,7 +19,10 @@
  {
   "em": "2026-12-30T09:30",
   "sala": "clipes-e-destaques",
-  "texto": "🎉 **SAIU! O teste do Rota Tycoon está na Play Store.** O vídeo novo conta como entrar.\n\n**1.** Inscrição: https://forms.gle/F6wuCbXaop8RBLYh7\n**2.** Em até 24 horas, abra o convite: https://play.google.com/apps/testing/com.rotatycoon.app\n\nMande para aquele amigo que gosta de caminhão e tem Android!",
+  "troca": [
+   "🎉 **SAIU!"
+  ],
+  "texto": "🎉 **SAIU! O teste do Rota Tycoon está na Play Store.** O vídeo novo conta como entrar.\n\n🎮 **Para jogar agora:** https://is.gd/rotatycoon\n\n📲 **Para testar pela Play Store**\n**1.** Inscrição: https://forms.gle/F6wuCbXaop8RBLYh7\n**2.** Em até 24 horas, abra o convite: https://play.google.com/apps/testing/com.rotatycoon.app\n\nMande para aquele amigo que gosta de caminhão!",
   "arquivos": [
    "videos/saiu.mp4"
   ]
@@ -35,7 +38,7 @@
  {
   "em": "2026-12-30T16:00",
   "sala": "meu-caminhão",
-  "texto": "🎨 **Assim funciona o Estúdio do caminhão.** Dá para usar qualquer cor e escrever a sua frase na traseira.\n\nMonte o seu e poste o print aqui. Qual frase você colocou?\n\n📲 Ainda não tem o jogo? Inscrição: https://forms.gle/F6wuCbXaop8RBLYh7\nConvite da Play Store, em até 24 horas: https://play.google.com/apps/testing/com.rotatycoon.app",
+  "texto": "🎨 **Assim funciona o Estúdio do caminhão.** Dá para usar qualquer cor e escrever a sua frase na traseira.\n\nMonte o seu e poste o print aqui. Qual frase você colocou?\nhttps://is.gd/rotatycoon",
   "arquivos": [
    "videos/estudio.mp4"
   ]
@@ -97,7 +100,7 @@
  {
   "em": "2027-01-03T19:00",
   "sala": "clipes-e-destaques",
-  "texto": "🔒 **\"Esse jogo tem vírus?\"** Fizemos um vídeo mostrando a verificação do próprio celular.\n\nMande para aquele amigo desconfiado. Os endereços oficiais são só estes:\n• Inscrição: https://forms.gle/F6wuCbXaop8RBLYh7\n• Convite da Play Store: https://play.google.com/apps/testing/com.rotatycoon.app",
+  "texto": "🔒 **\"Esse jogo tem vírus?\"** Fizemos um vídeo mostrando a verificação do próprio celular.\n\nMande para aquele amigo desconfiado. O link oficial é só este: https://is.gd/rotatycoon",
   "arquivos": [
    "videos/seguro.mp4"
   ]

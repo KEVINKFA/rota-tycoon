@@ -151,18 +151,16 @@ console.log(`Salas e categorias criadas agora: ${feitos}`);
 const nov = fs.readFileSync(new URL('../novidades.txt', import.meta.url), 'utf8').trim(), sala = acha(plano.salaDeNovidades, 0);
 if (nov.length > 2000) erro('novidades.txt passou de 2000 letras, o limite do Discord.');
 const antigas = await minhas(sala.id);
-// o jogo agora e pela Play Store: tira o endereco antigo de tudo o que o robo ja escreveu
-const TESTE = '📲 Jogue pela Play Store: faça a inscrição em https://forms.gle/F6wuCbXaop8RBLYh7 e, em até 24 horas, abra o convite: https://play.google.com/apps/testing/com.rotatycoon.app';
-const VELHO = /is\.gd\/rotatycoon|claude\.ai\/artifact\//, SOBRA = /ainda não está na Play Store|abre no navegador|jogando pelo link/i;
-await tenta('Endereço antigo', async () => {
+// a linha que tinha entrado no lugar do link do jogo volta a ter o link
+const JOGUE = '🎮 Jogue agora, sem instalar: https://is.gd/rotatycoon\n📲 Quer testar pela Play Store? Inscrição: https://forms.gle/F6wuCbXaop8RBLYh7';
+await tenta('Link do jogo', async () => {
   let n = 0;
-  for (const c of canais.filter(c => c.type === 0)) for (const v of await minhas(c.id).catch(() => [])) if (VELHO.test(v.content)) {
-    let ja = false;
-    const t = v.content.split('\n').flatMap(l => VELHO.test(l) ? (ja ? [] : (ja = true, [TESTE])) : SOBRA.test(l) ? [] : [l]).join('\n').replace(/\n{3,}/g, '\n\n');
+  for (const c of canais.filter(c => c.type === 0)) for (const v of await minhas(c.id).catch(() => [])) if (v.content.includes('📲 Jogue pela Play Store: faça a inscrição em')) {
+    const t = v.content.split('\n').map(l => l.startsWith('📲 Jogue pela Play Store: faça a inscrição em') ? JOGUE : l).join('\n');
     if (t.length > 2000) { console.log(`Texto longo demais em ${c.name}`); continue; }
     await api('PATCH', `/channels/${c.id}/messages/${v.id}`, { content: t, allowed_mentions: { parse: [] } }); v.content = t; n++; await dorme(300);
   }
-  console.log(`Mensagens com o endereço antigo trocadas: ${n}`);
+  console.log(`Mensagens com o link do jogo de volta: ${n}`);
 });
 // o cartao automatico do link mostra um nome que nao e o do jogo: tira de todas as mensagens
 await tenta('Cartões de link', async () => {

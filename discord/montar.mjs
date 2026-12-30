@@ -114,7 +114,7 @@ for (const cat of plano.categorias) {
     }
     if (s.texto) {
       const ja = await fixa(c.id);
-      if (!ja) await manda(c.id, s.texto);
+      if (!ja) await manda(c.id, s.texto, s.imagem ? [new URL(`./fixas/${s.imagem}.jpg`, import.meta.url)] : []);
       else if (ja.content !== s.texto) await api('PATCH', `/channels/${c.id}/messages/${ja.id}`, { content: s.texto, allowed_mentions: { parse: [] } });
     }
   }

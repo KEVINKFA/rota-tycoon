@@ -63,7 +63,7 @@ const manda = (id, content, fotos = [], todos = false) => api('POST', `/channels
 const fixa = async id => (await api('GET', `/channels/${id}/messages?limit=50&after=0`)).filter(m => m.author.id === eu.id).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1))[0];
 // de poucos em poucos minutos: so confere os codigos novos e arruma a lista
 if (SO_RANK) { await ranking({ api, acha, manda, fixa, eu, dorme }); process.exit(0); }
-const pasta = n => new URL(`./${n}/`, import.meta.url), fotosDe = n => fs.existsSync(pasta(n)) ? fs.readdirSync(pasta(n)).filter(f => f.endsWith('.jpg')).sort().map(f => new URL(f, pasta(n))) : [];
+const pasta = n => new URL(`./${n}/`, import.meta.url), fotosDe = (n, tipo = /\.jpg$/) => fs.existsSync(pasta(n)) ? fs.readdirSync(pasta(n)).filter(f => tipo.test(f)).sort().map(f => new URL(f, pasta(n))) : [];
 
 // --- cargos: quem toca no emoji ganha o cargo ---
 async function entregaCargos() {
@@ -187,7 +187,7 @@ else if (antigas.some(m => m.content.includes(nov.split('\n')[0]))) { // mesmo t
   console.log('Novidade corrigida no lugar.');
 }
 else {
-  const prints = fotosDe('novidades').slice(0, 10);
+  const prints = fotosDe('novidades', /\.(jpg|mp4)$/).slice(0, 10);
   if (!prints.length) erro('Falta o print da novidade em discord/novidades.');
   const r = await manda(sala.id, chamada, prints, true);
   console.log(`Novidade postada com ${prints.length} imagens. Chamou todos: ${r.mention_everyone}`);

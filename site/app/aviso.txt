@@ -1,5 +1,5 @@
-id 1
-ate 1798772400000
-pt Rota Tycoon|Bem-vindo aos recados de novidade!
-en Rota Tycoon|Welcome to the news messages!
-es Rota Tycoon|¡Bienvenido a los mensajes de novedades!
+id 2
+ate 1798945200000
+pt Rota Tycoon|Tem versão nova do jogo! Abra para atualizar.
+en Rota Tycoon|There is a new version of the game! Open it to update.
+es Rota Tycoon|¡Hay una versión nueva del juego! Ábrelo para actualizar.

@@ -346,3 +346,6 @@ a.dsc{text-decoration:none;color:inherit;display:flex}.dsc .cni{background:#e6e8
 @media(max-width:359px){#b-mis,body:not(.no-escr) #b-mis{right:12px;bottom:calc(136px + var(--base))}}
 @media(min-width:760px){#b-mis,body:not(.no-escr) #b-mis{right:auto;left:228px}#b-mis button{width:auto;grid-auto-flow:column;gap:7px;padding:3px 14px 0;height:46px}#b-mis b{font-size:15px}}
 .mur p{color:var(--ink);font-size:15px;margin:0}.mur small{color:var(--sub);font-size:13px}.mur.mau{box-shadow:inset 4px 0 0 var(--verm)}.mur.nov{box-shadow:inset 4px 0 0 var(--marca)}
+
+#inicio h1 .selo{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:#ffc93c;color:#1c2430;font-size:13px;line-height:1;font-weight:800;padding:6px 12px 5px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 6px rgba(8,16,34,.3)}
+.teste{border-left:5px solid #ffc93c}

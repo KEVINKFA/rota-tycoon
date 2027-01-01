@@ -14,6 +14,7 @@ export async function responder({ api, acha, eu, dono, dorme, agora = Date.now()
     if (foto && (sala === 'meu-caminhão' || sala === 'prints-e-vídeos')) return 'Ficou show! 🚛💛 Valeu por mostrar.';
     if (sala === 'apresente-se' || /^(oi+|ola|opa|salve|e ai|eai|bom dia|boa tarde|boa noite|fala)\b/.test(t)) return 'Opa, tudo bem? Que bom ter você aqui! 🚛 Ficou com dúvida do jogo? Manda na sala de dúvidas.';
     if (sala === 'dúvidas' || /\?\s*$/.test(t)) return `Boa pergunta! 🚛 <@${dono}> responde assim que puder.`;
+    if (!m.content) return `Opa! 🚛 Valeu por falar com a gente. Ficou com dúvida? Manda na sala de dúvidas que o <@${dono}> responde.`;
     return null;
   };
   let resp = 0, cor = 0, vazias = 0;

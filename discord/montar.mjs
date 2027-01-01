@@ -155,7 +155,7 @@ await tenta('Contagem', async () => { const g = await api('GET', `/guilds/${casa
 console.log(`ROBO ${eu.id}`);
 await tenta('Avisos de entrada', async () => { const g = await api('GET', `/guilds/${casa}`); console.log(`AVISOS DE ENTRADA em ${canais.find(c => c.id === g.system_channel_id)?.name}`); });
 const fazRanking = () => tenta('Ranking', () => ranking({ api, acha, manda, fixa, eu, dorme }));
-const respondeTodos = () => tenta('Respostas', async () => responder({ api, acha, eu, dorme, dono: (await api('GET', `/guilds/${casa}`)).owner_id }));
+const respondeTodos = () => tenta('Respostas', async () => { const f = (await api('GET', '/applications/@me')).flags || 0; console.log(`LE O TEXTO DAS MENSAGENS: ${!!(f & (3 << 18))}`); await responder({ api, acha, eu, dorme, dono: (await api('GET', `/guilds/${casa}`)).owner_id }); });
 if (process.env.MODO === 'rotina') { await fazRanking(); await respondeTodos(); await tenta('Entrega de cargos', entregaCargos); await postsMarcados(); await conversaDoDia(); process.exit(0); }
 let feitos = 0;
 for (const cat of plano.categorias) {

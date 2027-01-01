@@ -3,6 +3,7 @@
 // Com MODO=rotina faz só a conversa do dia e os cargos.
 import fs from 'node:fs';
 import { ranking } from './ranking.mjs';
+import { responder } from './responder.mjs';
 const API = process.env.DISCORD_API || 'https://discord.com/api/v10', BOT = process.env.DISCORD_BOT;
 const P = { ver: 1n << 10n, falar: 1n << 11n, canais: 1n << 4n, cargos: 1n << 28n, servidor: 1n << 5n, reagir: 1n << 6n, link: 1n << 14n, anexo: 1n << 15n, historico: 1n << 16n, topico: 1n << 35n, topicoP: 1n << 36n, falarTopico: 1n << 38n };
 const soma = (...l) => l.reduce((a, b) => a | b, 0n).toString();
@@ -68,7 +69,7 @@ if (!acha('quem-chegou', 0) && acha('geral', 0) && acha('conversa', 0)) {
   Object.assign(papo, await api('PATCH', `/channels/${papo.id}`, { name: 'geral' }));
   console.log('Salas trocadas: avisos de entrada em quem-chegou, papo em geral.');
 }
-const minhas = async id => (await api('GET', `/channels/${id}/messages?limit=100`)).filter(m => m.author.id === eu.id);
+const minhas = async id => (await api('GET', `/channels/${id}/messages?limit=100`)).filter(m => m.author.id === eu.id && !m.message_reference);
 const manda = (id, content, fotos = [], todos = false) => api('POST', `/channels/${id}/messages`, { content, flags: 4, allowed_mentions: { parse: todos ? ['everyone'] : [] } }, 0, fotos);
 // o texto fixo da sala e a primeira mensagem do robo, a mais antiga
 const fixa = async id => (await api('GET', `/channels/${id}/messages?limit=50&after=0`)).filter(m => m.author.id === eu.id).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1))[0];
@@ -154,7 +155,8 @@ await tenta('Contagem', async () => { const g = await api('GET', `/guilds/${casa
 console.log(`ROBO ${eu.id}`);
 await tenta('Avisos de entrada', async () => { const g = await api('GET', `/guilds/${casa}`); console.log(`AVISOS DE ENTRADA em ${canais.find(c => c.id === g.system_channel_id)?.name}`); });
 const fazRanking = () => tenta('Ranking', () => ranking({ api, acha, manda, fixa, eu, dorme }));
-if (process.env.MODO === 'rotina') { await fazRanking(); await tenta('Entrega de cargos', entregaCargos); await postsMarcados(); await conversaDoDia(); process.exit(0); }
+const respondeTodos = () => tenta('Respostas', async () => responder({ api, acha, eu, dorme, dono: (await api('GET', `/guilds/${casa}`)).owner_id }));
+if (process.env.MODO === 'rotina') { await fazRanking(); await respondeTodos(); await tenta('Entrega de cargos', entregaCargos); await postsMarcados(); await conversaDoDia(); process.exit(0); }
 let feitos = 0;
 for (const cat of plano.categorias) {
   let pai = acha(cat.nome, 4);
@@ -215,3 +217,4 @@ else {
 await tenta('Entrega de cargos', entregaCargos);
 await postsMarcados();
 await conversaDoDia();
+await respondeTodos();

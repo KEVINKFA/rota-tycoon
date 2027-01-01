@@ -378,3 +378,6 @@ a.dsc{text-decoration:none;color:inherit;display:flex}.dsc .cni{background:#e6e8
 @media(max-width:420px){.cng .cni{width:36px;height:36px}.cng button{grid-template-columns:36px minmax(0,1fr);column-gap:8px;padding:10px 8px}.cng b{font-size:14.5px}.c.sdc{gap:8px}.c.sdc h3{font-size:15px}.noi small{font-size:10px}}
 @media(max-width:340px){.c h3{font-size:15.5px}.c{padding-left:11px;padding-right:11px;gap:9px}}
 #escr-et button[data-v=patio]{display:none}
+
+.redes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.redes a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:56px;padding:6px 2px;border-radius:13px;color:#fff;text-decoration:none;font-weight:800;font-size:12px;line-height:1.1}.redes svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.rd-tiktok{background:#14171b}.rd-insta{background:#b8317a}.rd-youtube{background:#c5221f}.rd-discord{background:#4a55d6}
+@media(max-height:520px){.cpe>.redes{grid-column:1/-1}.cpe .redes span{display:none}.cpe .redes a{min-height:36px;grid-auto-flow:column;gap:6px;padding:3px}.cpe .redes svg{width:19px;height:19px}}

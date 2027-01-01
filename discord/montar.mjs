@@ -57,6 +57,17 @@ if (!SO_RANK) await tenta('Convite', async () => {
   console.log(`CONVITE FIXO https://discord.gg/${n.code} novo; o antigo ${c ? 'vence em ' + c.expires_at : 'nao existe mais'}`);
 });
 const acha = (nome, tipo) => canais.find(c => c.type === tipo && limpo(c.name) === limpo(nome));
+// o Discord avisa quem entrou na primeira sala do servidor, que era a "geral". Ela vira "quem-chegou", e a sala de papo passa a ser a "geral"
+if (!acha('quem-chegou', 0) && acha('geral', 0) && acha('conversa', 0)) {
+  const chegada = acha('geral', 0), papo = acha('conversa', 0), info = acha('📌 INFORMAÇÕES', 4);
+  const g = await api('GET', `/guilds/${casa}`);
+  if (g.system_channel_id !== chegada.id) erro('A sala dos avisos de entrada mudou. Confira antes de trocar os nomes.');
+  Object.assign(chegada, await api('PATCH', `/channels/${chegada.id}`, { name: 'quem-chegou', topic: 'Quem entra no servidor aparece aqui', parent_id: info.id, position: 40, permission_overwrites: [
+    { id: eu.id, type: 1, allow: soma(P.ver, P.falar, P.link), deny: '0' },
+    { id: casa, type: 0, allow: soma(P.ver, P.reagir, P.historico), deny: soma(P.falar, P.topico, P.topicoP, P.falarTopico) }] }));
+  Object.assign(papo, await api('PATCH', `/channels/${papo.id}`, { name: 'geral' }));
+  console.log('Salas trocadas: avisos de entrada em quem-chegou, papo em geral.');
+}
 const minhas = async id => (await api('GET', `/channels/${id}/messages?limit=100`)).filter(m => m.author.id === eu.id);
 const manda = (id, content, fotos = [], todos = false) => api('POST', `/channels/${id}/messages`, { content, flags: 4, allowed_mentions: { parse: todos ? ['everyone'] : [] } }, 0, fotos);
 // o texto fixo da sala e a primeira mensagem do robo, a mais antiga

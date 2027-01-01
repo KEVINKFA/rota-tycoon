@@ -1,207 +1,212 @@
 {
- "convite": "YUWDTVe564",
- "salaDeNovidades": "atualizações",
- "categorias": [
-  {
-   "nome": "📌 INFORMAÇÕES",
-   "salas": [
+  "convite": "YUWDTVe564",
+  "salaDeNovidades": "atualizações",
+  "categorias": [
     {
-     "nome": "boas-vindas",
-     "soLeitura": true,
-     "assunto": "Comece por aqui",
-     "texto": "**Bem-vindo ao Rota Tycoon!** 🚚\n\nUm jogo brasileiro de caminhão: você dirige, faz entregas e cresce a sua própria transportadora.\n\n📲 **Quer jogar? Entre no teste da Play Store, no Android:**\n**1.** Faça a inscrição, com o Gmail da sua Play Store: https://forms.gle/F6wuCbXaop8RBLYh7\n**2.** Em até 24 horas, abra o convite e toque em **Participar do teste**: https://play.google.com/apps/testing/com.rotatycoon.app\n**3.** Instale e fique com o jogo por 14 dias. É isso que ajuda a abrir para todo mundo!\n\n🔒 Ficou na dúvida se é seguro? Veja a sala **é-seguro**.\n\n🎁 **Tem presente toda semana!** O código está na sala **presente-da-semana**. O primeiro libera a pintura **Comboio**, que só quem está aqui consegue.\n\n**Por onde começar**\n• Leia as **regras**\n• Escolha seu cargo em **cargos**\n• Conte o que achou em **conversa**\n• Achou um problema? Escreva em **erros**\n• Teve uma ideia? Escreva em **ideias**"
+      "nome": "📌 INFORMAÇÕES",
+      "salas": [
+        {
+          "nome": "boas-vindas",
+          "soLeitura": true,
+          "assunto": "Comece por aqui",
+          "texto": "**Bem-vindo ao Rota Tycoon!** 🚚\n\nUm jogo brasileiro de caminhão: você dirige, faz entregas e cresce a sua própria transportadora.\n\n📲 **Quer jogar? Entre no teste da Play Store, no Android:**\n**1.** Faça a inscrição, com o Gmail da sua Play Store: https://forms.gle/F6wuCbXaop8RBLYh7\n**2.** Em até 24 horas, abra o convite e toque em **Participar do teste**: https://play.google.com/apps/testing/com.rotatycoon.app\n**3.** Instale e fique com o jogo por 14 dias. É isso que ajuda a abrir para todo mundo!\n\n🔒 Ficou na dúvida se é seguro? Veja a sala **é-seguro**.\n\n🎁 **Tem presente toda semana!** O código está na sala **presente-da-semana**. O primeiro libera a pintura **Comboio**, que só quem está aqui consegue.\n\n**Por onde começar**\n• Leia as **regras**\n• Escolha seu cargo em **cargos**\n• Converse com a galera em **geral**\n• Achou um problema? Escreva em **erros**\n• Teve uma ideia? Escreva em **ideias**"
+        },
+        {
+          "nome": "presente-da-semana",
+          "soLeitura": true,
+          "assunto": "Código novo toda quarta-feira. No jogo: Menu, Presente do Discord",
+          "texto": "🎁 **Presente da semana**\n\nToda **quarta-feira** sai um código novo nesta sala. Cada um vale **10 diamantes** no jogo, e o seu primeiro também libera a pintura **Comboio**, que não existe em nenhum outro lugar.\n\n**Como usar**\n**1.** Copie o código mais novo, aqui embaixo\n**2.** No jogo, abra **Menu** e toque em **Presente do Discord**\n**3.** Cole o código e toque em **Pegar o presente**\n\n📲 Ainda não tem o jogo? Faça a inscrição para o teste: https://forms.gle/F6wuCbXaop8RBLYh7\n\nVocê não paga nada, e nunca pedimos senha. Conhece alguém que quer a pintura? Mande o convite: https://is.gd/rotadiscord"
+        },
+        {
+          "nome": "ranking-dos-mais-ricos",
+          "soLeitura": true,
+          "assunto": "A lista se atualiza sozinha, a cada poucos minutos"
+        },
+        {
+          "nome": "é-seguro",
+          "soLeitura": true,
+          "assunto": "Como conferir que o jogo é seguro",
+          "imagem": "play-protect",
+          "texto": "**O jogo é seguro? Confira você mesmo** 🔒\n\n**De onde eu baixo?**\nDa própria **Play Store**. Por enquanto o jogo está em **teste**, só para quem se inscreve.\n\n**Os endereços oficiais são só estes:**\n• Inscrição para o teste: https://forms.gle/F6wuCbXaop8RBLYh7\n• Convite da Play Store: https://play.google.com/apps/testing/com.rotatycoon.app\n• Nosso Discord: https://is.gd/rotadiscord\n\n**Não tem vírus. Veja por quê:**\n• O Google analisa o aplicativo antes de liberar na Play Store\n• Não pede cadastro, senha, telefone nem cartão\n• Não pede câmera, microfone, localização, fotos nem contatos\n\n**Como conferir no seu celular**\n**1.** Abra a **Play Store** e toque na sua foto\n**2.** Toque em **Play Protect**\n**3.** Toque em **Verificar**\n\nO Google Play Protect, a proteção do próprio celular, analisou o jogo e respondeu: \"Este app parece seguro\". O print está aqui embaixo.\n\nSó confie nesses três endereços. Se alguém mandar outro link ou pedir senha em nome do jogo, avise a Equipe."
+        },
+        {
+          "nome": "regras",
+          "soLeitura": true,
+          "assunto": "Leia antes de participar",
+          "texto": "**Regras do servidor**\n\n**1.** Trate todo mundo com respeito. Nada de xingamento, preconceito ou ameaça.\n**2.** Nunca escreva aqui senha, telefone, endereço, e-mail ou documento, seu ou de outra pessoa.\n**3.** Nada de conteúdo adulto, violento ou ilegal. Tem gente jovem aqui.\n**4.** Não faça propaganda nem mande links suspeitos.\n**5.** Use a sala certa para cada assunto.\n**6.** O Discord é para maiores de 13 anos.\n\nA equipe nunca pede sua senha nem dinheiro por mensagem. Se alguém pedir, avise aqui.\nQuem não seguir as regras pode ser removido."
+        },
+        {
+          "nome": "cargos",
+          "soLeitura": true,
+          "cargos": true,
+          "assunto": "Toque em um emoji para ganhar o cargo",
+          "texto": "**Escolha os seus cargos** 🎖️\n\nToque no emoji aqui embaixo e o robô te dá o cargo em cerca de 1 hora, das 8h às 23h. Pode escolher mais de um.\n\n🧪 **Testador**: quero testar as novidades\n🎬 **Criador de vídeo**: faço vídeos ou lives\n🚚 **Caminhoneiro**: jogo na estrada\n💼 **Empresário**: gosto de cuidar da empresa\n🔥 **Time Arqueado**: bico baixo, traseira lá em cima\n🧊 **Time Rebaixado**: quanto mais baixo, melhor\n🔧 **Time Original**: do jeito que saiu da fábrica\n\nQuer tirar um cargo? Tire o seu emoji e avise a Equipe."
+        },
+        {
+          "nome": "atualizações",
+          "soLeitura": true,
+          "assunto": "Tudo o que muda no jogo aparece aqui"
+        },
+        {
+          "nome": "perguntas-frequentes",
+          "soLeitura": true,
+          "assunto": "As respostas mais pedidas",
+          "texto": "**Perguntas frequentes**\n\n**O jogo é de graça?**\nSim.\n\n**Como faço para jogar?**\nPelo teste da Play Store, no Android:\n**1.** Faça a inscrição: https://forms.gle/F6wuCbXaop8RBLYh7\n**2.** Em até 24 horas, abra o convite: https://play.google.com/apps/testing/com.rotatycoon.app\n\n**Apareceu \"Aplicativo não disponível\". E agora?**\nO seu Gmail ainda não entrou na lista do teste. Faça a inscrição e espere até 24 horas.\n\n**Tem vírus?**\nNão. O jogo vem da Play Store. Na sala **é-seguro** tem como conferir você mesmo.\n\n**E no iPhone ou no computador?**\nPor enquanto, o teste é só no Android.\n\n**Eu já jogava pelo navegador. Perdi a minha empresa?**\nNão, ela continua lá. Para levar ao aplicativo, abra a engrenagem, faça o código e cole no aplicativo em **Já tenho uma empresa**.\n\n**Preciso de um celular forte?**\nNão. Se esquentar ou travar, abra a engrenagem e escolha um gráfico mais leve.\n\n**Onde fica salva a minha empresa?**\nNo próprio aparelho. O código da engrenagem guarda o seu progresso, então não mostre para ninguém.\n\n**O caminhão freia sozinho. Por quê?**\nÉ a ajuda para dirigir. Dá para desligar nas configurações.\n\n**Tem em outro idioma?**\nSim: português, inglês e espanhol.\n\n**Diamante custa dinheiro de verdade?**\nNão. Você ganha jogando.\n\n**Como pego o presente do Discord?**\nCopie o código em **presente-da-semana** e cole no jogo, em **Menu**, **Presente do Discord**."
+        },
+        {
+          "nome": "dicas",
+          "soLeitura": true,
+          "assunto": "Para começar bem",
+          "texto": "**5 dicas para começar bem**\n\n**1.** Faça as primeiras entregas dirigindo você mesmo. Paga bem e ensina o jogo.\n**2.** Olhe o prazo antes de aceitar a carga. Rota longa com prazo curto dá prejuízo.\n**3.** Pare no posto antes de o tanque chegar ao fim.\n**4.** Contrate o primeiro motorista assim que tiver um segundo caminhão. A empresa rende enquanto você dirige.\n**5.** Cuide dos freios e dos pneus na oficina. Sai mais barato que um conserto na estrada.\n\nTem uma dica boa? Conte em **conversa**."
+        },
+        {
+          "nome": "quem-chegou",
+          "soLeitura": true,
+          "assunto": "Quem entra no servidor aparece aqui"
+        }
+      ]
     },
     {
-     "nome": "presente-da-semana",
-     "soLeitura": true,
-     "assunto": "Código novo toda quarta-feira. No jogo: Menu, Presente do Discord",
-     "texto": "🎁 **Presente da semana**\n\nToda **quarta-feira** sai um código novo nesta sala. Cada um vale **10 diamantes** no jogo, e o seu primeiro também libera a pintura **Comboio**, que não existe em nenhum outro lugar.\n\n**Como usar**\n**1.** Copie o código mais novo, aqui embaixo\n**2.** No jogo, abra **Menu** e toque em **Presente do Discord**\n**3.** Cole o código e toque em **Pegar o presente**\n\n📲 Ainda não tem o jogo? Faça a inscrição para o teste: https://forms.gle/F6wuCbXaop8RBLYh7\n\nVocê não paga nada, e nunca pedimos senha. Conhece alguém que quer a pintura? Mande o convite: https://is.gd/rotadiscord"
+      "nome": "🚚 O JOGO",
+      "salas": [
+        {
+          "nome": "apresente-se",
+          "assunto": "Diga seu apelido e qual caminhão é o seu preferido. Nada de dados pessoais"
+        },
+        {
+          "nome": "geral",
+          "assunto": "Papo livre sobre o jogo e caminhões"
+        },
+        {
+          "nome": "dúvidas",
+          "assunto": "Não sabe como fazer algo? Pergunte"
+        },
+        {
+          "nome": "ideias",
+          "assunto": "O que você colocaria no jogo?"
+        },
+        {
+          "nome": "erros",
+          "assunto": "Diga o que aconteceu, em qual tela e qual é o seu celular. Se der, mande um print"
+        }
+      ]
     },
     {
-     "nome": "ranking-dos-mais-ricos",
-     "soLeitura": true,
-     "assunto": "A lista se atualiza sozinha, a cada poucos minutos"
+      "nome": "📸 GARAGEM",
+      "salas": [
+        {
+          "nome": "entrar-no-ranking",
+          "assunto": "Cole aqui a mensagem que o jogo cria em Menu, Ranking",
+          "texto": "🏆 **Entre no ranking dos mais ricos**\n\n**No aplicativo:** você entra sozinho, sem copiar nada.\n\n**Não apareceu na lista?**\n**1.** Abra o jogo no celular\n**2.** Toque em **Menu** e depois em **Ranking**\n**3.** Toque em **Entrar no ranking** e copie a mensagem\n**4.** Cole aqui **sem apagar nada**\n\n**Como saber se deu certo**\n✅ Você entrou. A lista em **ranking-dos-mais-ricos** muda a cada poucos minutos\n⚠️ Não deu certo. Copie a mensagem inteira do jogo e cole de novo\n\n**Ficou mais rico?** Mande de novo: vale sempre a sua mensagem mais nova.\n**Quer sair da lista?** Apague a sua mensagem.\n\n🔒 Aparecem só o nome do personagem, o nome da empresa e os números do jogo. Use um apelido, não o seu nome completo."
+        },
+        {
+          "nome": "meu-caminhão",
+          "assunto": "Mostre seu caminhão arqueado, rebaixado ou original"
+        },
+        {
+          "nome": "prints-e-vídeos",
+          "assunto": "Seus melhores momentos na estrada"
+        },
+        {
+          "nome": "desafio-da-semana",
+          "assunto": "Um desafio por semana. Mande o print da sua empresa"
+        }
+      ]
     },
     {
-     "nome": "é-seguro",
-     "soLeitura": true,
-     "assunto": "Como conferir que o jogo é seguro",
-     "imagem": "play-protect",
-     "texto": "**O jogo é seguro? Confira você mesmo** 🔒\n\n**De onde eu baixo?**\nDa própria **Play Store**. Por enquanto o jogo está em **teste**, só para quem se inscreve.\n\n**Os endereços oficiais são só estes:**\n• Inscrição para o teste: https://forms.gle/F6wuCbXaop8RBLYh7\n• Convite da Play Store: https://play.google.com/apps/testing/com.rotatycoon.app\n• Nosso Discord: https://is.gd/rotadiscord\n\n**Não tem vírus. Veja por quê:**\n• O Google analisa o aplicativo antes de liberar na Play Store\n• Não pede cadastro, senha, telefone nem cartão\n• Não pede câmera, microfone, localização, fotos nem contatos\n\n**Como conferir no seu celular**\n**1.** Abra a **Play Store** e toque na sua foto\n**2.** Toque em **Play Protect**\n**3.** Toque em **Verificar**\n\nO Google Play Protect, a proteção do próprio celular, analisou o jogo e respondeu: \"Este app parece seguro\". O print está aqui embaixo.\n\nSó confie nesses três endereços. Se alguém mandar outro link ou pedir senha em nome do jogo, avise a Equipe."
+      "nome": "🧪 TESTADORES",
+      "salas": [
+        {
+          "nome": "quero-testar",
+          "assunto": "1. Inscrição: https://forms.gle/F6wuCbXaop8RBLYh7 2. Depois, o convite: https://play.google.com/apps/testing/com.rotatycoon.app Não poste o seu e-mail na sala"
+        },
+        {
+          "nome": "relatos-do-teste",
+          "assunto": "O que você testou, o que gostou e onde travou"
+        }
+      ]
     },
     {
-     "nome": "regras",
-     "soLeitura": true,
-     "assunto": "Leia antes de participar",
-     "texto": "**Regras do servidor**\n\n**1.** Trate todo mundo com respeito. Nada de xingamento, preconceito ou ameaça.\n**2.** Nunca escreva aqui senha, telefone, endereço, e-mail ou documento, seu ou de outra pessoa.\n**3.** Nada de conteúdo adulto, violento ou ilegal. Tem gente jovem aqui.\n**4.** Não faça propaganda nem mande links suspeitos.\n**5.** Use a sala certa para cada assunto.\n**6.** O Discord é para maiores de 13 anos.\n\nA equipe nunca pede sua senha nem dinheiro por mensagem. Se alguém pedir, avise aqui.\nQuem não seguir as regras pode ser removido."
-    },
-    {
-     "nome": "cargos",
-     "soLeitura": true,
-     "cargos": true,
-     "assunto": "Toque em um emoji para ganhar o cargo",
-     "texto": "**Escolha os seus cargos** 🎖️\n\nToque no emoji aqui embaixo e o robô te dá o cargo em cerca de 1 hora, das 8h às 23h. Pode escolher mais de um.\n\n🧪 **Testador**: quero testar as novidades\n🎬 **Criador de vídeo**: faço vídeos ou lives\n🚚 **Caminhoneiro**: jogo na estrada\n💼 **Empresário**: gosto de cuidar da empresa\n🔥 **Time Arqueado**: bico baixo, traseira lá em cima\n🧊 **Time Rebaixado**: quanto mais baixo, melhor\n🔧 **Time Original**: do jeito que saiu da fábrica\n\nQuer tirar um cargo? Tire o seu emoji e avise a Equipe."
-    },
-    {
-     "nome": "atualizações",
-     "soLeitura": true,
-     "assunto": "Tudo o que muda no jogo aparece aqui"
-    },
-    {
-     "nome": "perguntas-frequentes",
-     "soLeitura": true,
-     "assunto": "As respostas mais pedidas",
-     "texto": "**Perguntas frequentes**\n\n**O jogo é de graça?**\nSim.\n\n**Como faço para jogar?**\nPelo teste da Play Store, no Android:\n**1.** Faça a inscrição: https://forms.gle/F6wuCbXaop8RBLYh7\n**2.** Em até 24 horas, abra o convite: https://play.google.com/apps/testing/com.rotatycoon.app\n\n**Apareceu \"Aplicativo não disponível\". E agora?**\nO seu Gmail ainda não entrou na lista do teste. Faça a inscrição e espere até 24 horas.\n\n**Tem vírus?**\nNão. O jogo vem da Play Store. Na sala **é-seguro** tem como conferir você mesmo.\n\n**E no iPhone ou no computador?**\nPor enquanto, o teste é só no Android.\n\n**Eu já jogava pelo navegador. Perdi a minha empresa?**\nNão, ela continua lá. Para levar ao aplicativo, abra a engrenagem, faça o código e cole no aplicativo em **Já tenho uma empresa**.\n\n**Preciso de um celular forte?**\nNão. Se esquentar ou travar, abra a engrenagem e escolha um gráfico mais leve.\n\n**Onde fica salva a minha empresa?**\nNo próprio aparelho. O código da engrenagem guarda o seu progresso, então não mostre para ninguém.\n\n**O caminhão freia sozinho. Por quê?**\nÉ a ajuda para dirigir. Dá para desligar nas configurações.\n\n**Tem em outro idioma?**\nSim: português, inglês e espanhol.\n\n**Diamante custa dinheiro de verdade?**\nNão. Você ganha jogando.\n\n**Como pego o presente do Discord?**\nCopie o código em **presente-da-semana** e cole no jogo, em **Menu**, **Presente do Discord**."
-    },
-    {
-     "nome": "dicas",
-     "soLeitura": true,
-     "assunto": "Para começar bem",
-     "texto": "**5 dicas para começar bem**\n\n**1.** Faça as primeiras entregas dirigindo você mesmo. Paga bem e ensina o jogo.\n**2.** Olhe o prazo antes de aceitar a carga. Rota longa com prazo curto dá prejuízo.\n**3.** Pare no posto antes de o tanque chegar ao fim.\n**4.** Contrate o primeiro motorista assim que tiver um segundo caminhão. A empresa rende enquanto você dirige.\n**5.** Cuide dos freios e dos pneus na oficina. Sai mais barato que um conserto na estrada.\n\nTem uma dica boa? Conte em **conversa**."
+      "nome": "🔊 VOZ",
+      "salas": [
+        {
+          "nome": "Rádio PX",
+          "voz": true
+        }
+      ]
     }
-   ]
-  },
-  {
-   "nome": "🚚 O JOGO",
-   "salas": [
+  ],
+  "cargos": [
     {
-     "nome": "apresente-se",
-     "assunto": "Diga seu apelido e qual caminhão é o seu preferido. Nada de dados pessoais"
+      "nome": "Equipe",
+      "cor": 15231771,
+      "separado": true
     },
     {
-     "nome": "conversa",
-     "assunto": "Papo livre sobre o jogo e caminhões"
+      "nome": "Testador",
+      "cor": 2067276,
+      "separado": true,
+      "emoji": "🧪",
+      "txt": "quero testar as novidades"
     },
     {
-     "nome": "dúvidas",
-     "assunto": "Não sabe como fazer algo? Pergunte"
+      "nome": "Criador de vídeo",
+      "cor": 15967488,
+      "separado": true,
+      "emoji": "🎬",
+      "txt": "faço vídeos ou lives"
     },
     {
-     "nome": "ideias",
-     "assunto": "O que você colocaria no jogo?"
+      "nome": "Caminhoneiro",
+      "cor": 1927633,
+      "emoji": "🚚",
+      "txt": "jogo na estrada"
     },
     {
-     "nome": "erros",
-     "assunto": "Diga o que aconteceu, em qual tela e qual é o seu celular. Se der, mande um print"
+      "nome": "Empresário",
+      "cor": 10181046,
+      "emoji": "💼",
+      "txt": "gosto de cuidar da empresa"
+    },
+    {
+      "nome": "Time Arqueado",
+      "cor": 15158332,
+      "emoji": "🔥",
+      "txt": "bico baixo, traseira lá em cima"
+    },
+    {
+      "nome": "Time Rebaixado",
+      "cor": 3447003,
+      "emoji": "🧊",
+      "txt": "quanto mais baixo, melhor"
+    },
+    {
+      "nome": "Time Original",
+      "cor": 9807270,
+      "emoji": "🔧",
+      "txt": "do jeito que saiu da fábrica"
     }
-   ]
-  },
-  {
-   "nome": "📸 GARAGEM",
-   "salas": [
-    {
-     "nome": "entrar-no-ranking",
-     "assunto": "Cole aqui a mensagem que o jogo cria em Menu, Ranking",
-     "texto": "🏆 **Entre no ranking dos mais ricos**\n\n**No aplicativo:** você entra sozinho, sem copiar nada.\n\n**Não apareceu na lista?**\n**1.** Abra o jogo no celular\n**2.** Toque em **Menu** e depois em **Ranking**\n**3.** Toque em **Entrar no ranking** e copie a mensagem\n**4.** Cole aqui **sem apagar nada**\n\n**Como saber se deu certo**\n✅ Você entrou. A lista em **ranking-dos-mais-ricos** muda a cada poucos minutos\n⚠️ Não deu certo. Copie a mensagem inteira do jogo e cole de novo\n\n**Ficou mais rico?** Mande de novo: vale sempre a sua mensagem mais nova.\n**Quer sair da lista?** Apague a sua mensagem.\n\n🔒 Aparecem só o nome do personagem, o nome da empresa e os números do jogo. Use um apelido, não o seu nome completo."
-    },
-    {
-     "nome": "meu-caminhão",
-     "assunto": "Mostre seu caminhão arqueado, rebaixado ou original"
-    },
-    {
-     "nome": "prints-e-vídeos",
-     "assunto": "Seus melhores momentos na estrada"
-    },
-    {
-     "nome": "desafio-da-semana",
-     "assunto": "Um desafio por semana. Mande o print da sua empresa"
-    }
-   ]
-  },
-  {
-   "nome": "🧪 TESTADORES",
-   "salas": [
-    {
-     "nome": "quero-testar",
-     "assunto": "1. Inscrição: https://forms.gle/F6wuCbXaop8RBLYh7 2. Depois, o convite: https://play.google.com/apps/testing/com.rotatycoon.app Não poste o seu e-mail na sala"
-    },
-    {
-     "nome": "relatos-do-teste",
-     "assunto": "O que você testou, o que gostou e onde travou"
-    }
-   ]
-  },
-  {
-   "nome": "🔊 VOZ",
-   "salas": [
-    {
-     "nome": "Rádio PX",
-     "voz": true
-    }
-   ]
+  ],
+  "diario": {
+    "apresente-se": 9,
+    "geral": [
+      9,
+      14,
+      20
+    ],
+    "dúvidas": [
+      10,
+      18
+    ],
+    "meu-caminhão": 12,
+    "ideias": [
+      13,
+      21
+    ],
+    "prints-e-vídeos": 15,
+    "erros": 16,
+    "quero-testar": 17,
+    "relatos-do-teste": 18,
+    "desafio-da-semana": 19
   }
- ],
- "cargos": [
-  {
-   "nome": "Equipe",
-   "cor": 15231771,
-   "separado": true
-  },
-  {
-   "nome": "Testador",
-   "cor": 2067276,
-   "separado": true,
-   "emoji": "🧪",
-   "txt": "quero testar as novidades"
-  },
-  {
-   "nome": "Criador de vídeo",
-   "cor": 15967488,
-   "separado": true,
-   "emoji": "🎬",
-   "txt": "faço vídeos ou lives"
-  },
-  {
-   "nome": "Caminhoneiro",
-   "cor": 1927633,
-   "emoji": "🚚",
-   "txt": "jogo na estrada"
-  },
-  {
-   "nome": "Empresário",
-   "cor": 10181046,
-   "emoji": "💼",
-   "txt": "gosto de cuidar da empresa"
-  },
-  {
-   "nome": "Time Arqueado",
-   "cor": 15158332,
-   "emoji": "🔥",
-   "txt": "bico baixo, traseira lá em cima"
-  },
-  {
-   "nome": "Time Rebaixado",
-   "cor": 3447003,
-   "emoji": "🧊",
-   "txt": "quanto mais baixo, melhor"
-  },
-  {
-   "nome": "Time Original",
-   "cor": 9807270,
-   "emoji": "🔧",
-   "txt": "do jeito que saiu da fábrica"
-  }
- ],
- "diario": {
-  "apresente-se": 9,
-  "conversa": [
-   9,
-   14,
-   20
-  ],
-  "dúvidas": [
-   10,
-   18
-  ],
-  "meu-caminhão": 12,
-  "ideias": [
-   13,
-   21
-  ],
-  "prints-e-vídeos": 15,
-  "erros": 16,
-  "quero-testar": 17,
-  "relatos-do-teste": 18,
-  "desafio-da-semana": 19
- }
 }

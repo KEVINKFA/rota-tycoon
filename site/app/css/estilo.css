@@ -377,3 +377,4 @@ a.dsc{text-decoration:none;color:inherit;display:flex}.dsc .cni{background:#e6e8
 #modal .bt,.par .bt{white-space:normal}#modal .bt small{white-space:normal;line-height:1.2}
 @media(max-width:420px){.cng .cni{width:36px;height:36px}.cng button{grid-template-columns:36px minmax(0,1fr);column-gap:8px;padding:10px 8px}.cng b{font-size:14.5px}.c.sdc{gap:8px}.c.sdc h3{font-size:15px}.noi small{font-size:10px}}
 @media(max-width:340px){.c h3{font-size:15.5px}.c{padding-left:11px;padding-right:11px;gap:9px}}
+#escr-et button[data-v=patio]{display:none}

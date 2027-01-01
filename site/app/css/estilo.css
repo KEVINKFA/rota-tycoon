@@ -363,3 +363,10 @@ a.dsc{text-decoration:none;color:inherit;display:flex}.dsc .cni{background:#e6e8
 @media(max-height:520px){.cbd{display:flex;font-size:15px}.cj .cbd{margin-bottom:4px}
 /* deitado: o caminhao fica a esquerda e as opcoes a direita */
 #folha:has(#giro) #giro{position:absolute!important;left:8px;top:56px;bottom:8px;width:42%;height:auto!important;border-radius:12px}#folha:has(#giro) .corpo{padding:6px 12px 10px calc(42% + 18px)}#folha:has(#giro) .filtros{top:-6px!important;padding-top:6px;margin-right:-12px;margin-left:0;padding-left:0}#folha:has(#giro) .pal button{width:41px;height:41px}#folha:has(#giro) .pe{margin-left:calc(42% + 10px);padding:6px 10px;border-radius:12px 0 0 0}#folha:has(#giro) .pe .bt{min-height:44px}#folha:has(#giro) .ouvl{position:static}#folha:has(#giro) .ouv{right:auto;left:18px;bottom:18px}}
+
+/* numero de avisos visivel na aba aberta; aviso sem cobrir o selo de premio; botao largo desce para nao espremer o texto */
+#nav .on small{background:#fff;color:var(--marca)}
+@media(min-height:521px){body.folha #avisos{top:calc(74px + var(--topo))}}
+.c:has(>div>.rd){flex-wrap:wrap}.c:has(>div>.rd)>div:not(.preco){flex:999 1 165px}.c:has(>div>.rd)>.bt{flex:1 0 auto}
+/* dirigindo deitado: marcha D/R ao lado da coluna de botoes, e som na coluna da direita, sem cobrir o tanque */
+.baixo:not(.canhoto) #d-marcha{right:64px}.baixo #d-som{left:auto;right:12px;top:calc(162px + var(--topo));width:42px;height:42px}.baixo #d-somv{left:auto;right:62px;top:calc(60px + var(--topo))}

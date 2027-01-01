@@ -90,7 +90,16 @@ async function entregaCargos() {
 
 // --- conversa do dia: cada sala tem um ou mais horarios, e em cada horario sai uma mensagem diferente ---
 const local = t => new Date(t - 3 * 36e5), agora = local(Date.now()), dia = Math.floor(agora / 864e5);
-const agenda = JSON.parse(fs.readFileSync(new URL('./agenda.json', import.meta.url))), daAgenda = new Set(agenda.map(a => a.texto.trim()));
+const INSCRICAO = 'https://forms.gle/F6wuCbXaop8RBLYh7', WEB = /(https:\/\/)?(is\.gd\/rotatycoon|rota-tycoon\.web\.app)/g;
+function semLinkWeb(t) {
+  if (t.search(WEB) < 0) return t;
+  t = t.replace('Jogue agora, de graça: is.gd/rotatycoon 🚛 Quer testar pela Play Store? Inscrição:', 'Rota Tycoon, jogo brasileiro de caminhão, de graça 🚛 Faça a inscrição para o teste:');
+  const tem = t.includes(INSCRICAO);
+  return t.split('\n').flatMap(l => l.search(WEB) < 0 ? [l]
+    : /^(🎮|https?:\/\/\S+$)|[Jj]og(ue|ar|a) /.test(l.trim()) ? (tem ? [] : [`📲 Para jogar no Android, faça a inscrição: ${INSCRICAO}`])
+    : [l.replace(WEB, INSCRICAO)]).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+const agenda = JSON.parse(fs.readFileSync(new URL('./agenda.json', import.meta.url))).map(a => ({ ...a, texto: semLinkWeb(a.texto) })), daAgenda = new Set(agenda.map(a => a.texto.trim()));
 async function conversaDoDia() {
   const falas = JSON.parse(fs.readFileSync(new URL('./diario.json', import.meta.url)));
   const semana = (agora.getUTCDay() + 6) % 7, album = fotosDe('img');
@@ -160,16 +169,15 @@ await fazRanking();
 const nov = fs.readFileSync(new URL('../novidades.txt', import.meta.url), 'utf8').trim(), sala = acha(plano.salaDeNovidades, 0);
 if (nov.length > 2000) erro('novidades.txt passou de 2000 letras, o limite do Discord.');
 const antigas = await minhas(sala.id);
-// a linha que tinha entrado no lugar do link do jogo volta a ter o link
-const JOGUE = '🎮 Jogue agora, sem instalar: https://is.gd/rotatycoon\n📲 Quer testar pela Play Store? Inscrição: https://forms.gle/F6wuCbXaop8RBLYh7';
-await tenta('Link do jogo', async () => {
+// a divulgacao leva so para a inscricao e o Discord: tira o link de jogar no navegador das mensagens antigas
+await tenta('Link do navegador', async () => {
   let n = 0;
-  for (const c of canais.filter(c => c.type === 0)) for (const v of await minhas(c.id).catch(() => [])) if (v.content.includes('📲 Jogue pela Play Store: faça a inscrição em')) {
-    const t = v.content.split('\n').map(l => l.startsWith('📲 Jogue pela Play Store: faça a inscrição em') ? JOGUE : l).join('\n');
-    if (t.length > 2000) { console.log(`Texto longo demais em ${c.name}`); continue; }
+  for (const c of canais.filter(c => c.type === 0)) for (const v of await minhas(c.id).catch(() => [])) {
+    const t = semLinkWeb(v.content);
+    if (t === v.content || t.length > 2000) continue;
     await api('PATCH', `/channels/${c.id}/messages/${v.id}`, { content: t, allowed_mentions: { parse: [] } }); v.content = t; n++; await dorme(300);
   }
-  console.log(`Mensagens com o link do jogo de volta: ${n}`);
+  console.log(`Mensagens sem o link do navegador agora: ${n}`);
 });
 // o cartao automatico do link mostra um nome que nao e o do jogo: tira de todas as mensagens
 await tenta('Cartões de link', async () => {

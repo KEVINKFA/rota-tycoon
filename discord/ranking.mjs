@@ -48,7 +48,7 @@ export function lista(msgs, robo) {
 }
 const pl = (n, a, b) => `${n.toLocaleString('pt-BR')} ${n === 1 ? a : b}`;
 export function texto(l) {
-  const topo = '🏆 **OS MAIS RICOS DO ROTA TYCOON** 🏆\n\n', fim = '\n\n**Quer entrar?** Jogue em https://rota-tycoon.web.app e você entra sozinho. A lista se atualiza a cada 5 minutos.';
+  const topo = '🏆 **OS MAIS RICOS DO ROTA TYCOON** 🏆\n\n', fim = '\n\n**Quer entrar?** Jogue pelo aplicativo e você entra sozinho. A lista se atualiza a cada 5 minutos.';
   if (!l.length) return topo + 'Ainda não tem ninguém. **O primeiro lugar está vago!**' + fim;
   let t = '';
   for (const [i, x] of l.slice(0, 25).entries()) {

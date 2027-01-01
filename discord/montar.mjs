@@ -52,7 +52,7 @@ let canais = await api('GET', `/guilds/${casa}/channels`);
 // convite que nunca vence: confere o que ja usamos e, se ele tiver prazo, cria um sem prazo
 if (!SO_RANK) await tenta('Convite', async () => {
   const c = await api('GET', `/invites/${plano.convite}?with_expiration=true`).catch(() => null);
-  if (c && !c.expires_at) return console.log(`CONVITE FIXO https://discord.gg/${plano.convite} sem prazo`);
+  if (c && !c.expires_at) return console.log(`CONVITE FIXO https://discord.gg/${plano.convite} sem prazo, abre em ${canais.find(x => x.id === c.channel?.id)?.name}`);
   const porta = canais.find(x => x.type === 0 && x.name === 'boas-vindas'), n = await api('POST', `/channels/${porta.id}/invites`, { max_age: 0, max_uses: 0, unique: false });
   console.log(`CONVITE FIXO https://discord.gg/${n.code} novo; o antigo ${c ? 'vence em ' + c.expires_at : 'nao existe mais'}`);
 });
@@ -152,6 +152,7 @@ async function postsMarcados() {
 // quantas pessoas estao no servidor, para acompanhar o crescimento
 await tenta('Contagem', async () => { const g = await api('GET', `/guilds/${casa}?with_counts=true`); console.log(`MEMBROS ${g.approximate_member_count} (com o robô), online ${g.approximate_presence_count}`); });
 console.log(`ROBO ${eu.id}`);
+await tenta('Avisos de entrada', async () => { const g = await api('GET', `/guilds/${casa}`); console.log(`AVISOS DE ENTRADA em ${canais.find(c => c.id === g.system_channel_id)?.name}`); });
 const fazRanking = () => tenta('Ranking', () => ranking({ api, acha, manda, fixa, eu, dorme }));
 if (process.env.MODO === 'rotina') { await fazRanking(); await tenta('Entrega de cargos', entregaCargos); await postsMarcados(); await conversaDoDia(); process.exit(0); }
 let feitos = 0;

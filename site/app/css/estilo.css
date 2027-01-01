@@ -370,3 +370,10 @@ a.dsc{text-decoration:none;color:inherit;display:flex}.dsc .cni{background:#e6e8
 .c:has(>div>.rd){flex-wrap:wrap}.c:has(>div>.rd)>div:not(.preco){flex:999 1 165px}.c:has(>div>.rd)>.bt{flex:1 0 auto}
 /* dirigindo deitado: marcha D/R ao lado da coluna de botoes, e som na coluna da direita, sem cobrir o tanque */
 .baixo:not(.canhoto) #d-marcha{right:64px}.baixo #d-som{left:auto;right:12px;top:calc(162px + var(--topo));width:42px;height:42px}.baixo #d-somv{left:auto;right:62px;top:calc(60px + var(--topo))}
+/* estacionamento: numero de pedidos na etiqueta e cartoes de melhoria */
+#escr-lt2 i{position:absolute;right:-9px;top:-10px;background:var(--verm);color:#fff;font-style:normal;font-weight:900;font-size:13px;line-height:20px;height:20px;min-width:20px;text-align:center;border-radius:10px;padding:1px 4px 0}#escr-lt2 i[hidden]{display:none}body.folha #escr-lt2,body.folha #escr-al{display:none}
+.cped{box-shadow:inset 4px 0 0 var(--amar)}.cped .bt,.cmel .bt{flex:none}.cmel .bt small{display:block}
+/* textos que passavam da borda em celular estreito */
+#modal .bt,.par .bt{white-space:normal}#modal .bt small{white-space:normal;line-height:1.2}
+@media(max-width:420px){.cng .cni{width:36px;height:36px}.cng button{grid-template-columns:36px minmax(0,1fr);column-gap:8px;padding:10px 8px}.cng b{font-size:14.5px}.c.sdc{gap:8px}.c.sdc h3{font-size:15px}.noi small{font-size:10px}}
+@media(max-width:340px){.c h3{font-size:15.5px}.c{padding-left:11px;padding-right:11px;gap:9px}}
